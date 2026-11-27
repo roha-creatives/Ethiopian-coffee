@@ -14,10 +14,10 @@ const HOME_TITLE = "Ethiopian Coffee by Hanan Tarq | Specialty Coffee Exporter, 
 const home = pageMetadata({ title: HOME_TITLE, description: DEFAULT_DESCRIPTION, path: "/" });
 
 // Link previews read like the share card (app/opengraph-image.jpg): a warmer line than the
-// search title, signed off with "ኑ ቡና ጠጡ" ("come, have coffee").
+// search title.
 const SHARE_TITLE = "From the Birthplace of Coffee · Ethiopian Coffee by Hanan Tarq";
 const SHARE_DESCRIPTION =
-  "Grade 1 Sidama, Yirgacheffe and Guji, green for import, roasted at origin in Addis Ababa, or under your own label. Founded by Hanan Tarq. ኑ ቡና ጠጡ.";
+  "Grade 1 Sidama, Yirgacheffe and Guji, green for import, roasted at origin in Addis Ababa, or under your own label. Founded by Hanan Tarq.";
 
 export const metadata: Metadata = {
   ...home,

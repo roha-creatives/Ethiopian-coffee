@@ -19,7 +19,7 @@ const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Ethiopian Coffee by Hanan Tarq: From the birthplace of coffee, ኑ ቡና ጠጡ. Grade 1 Sidama, Yirgacheffe and Guji, beside a photo of Hanan Tarq at a coffee ceremony.",
+  alt: "Ethiopian Coffee by Hanan Tarq: From the birthplace of coffee. Grade 1 Sidama, Yirgacheffe and Guji, beside a photo of Hanan Tarq at a coffee ceremony.",
 };
 
 type PageSeo = {
