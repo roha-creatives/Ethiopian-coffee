@@ -77,3 +77,52 @@
 html[data-reveal-ready] [data-reveal] {
   visibility: hidden;
 }
+
+/* Scroll-in motion adapted from lightshiprv.com (Our Origins / Our Coffees). Same gate as the
+   reveals above; RevealObserver sets data-inview on the element (or a [data-anim-parent]
+   ancestor) once it enters the viewport.
+   - [data-anim-text]: SplitText's characters rise out of a per-word mask, 10ms apart.
+   - [data-anim-slide]: fades up from 80–100px with a long, soft ease, 80ms apart by --index. */
+:root {
+  --ease-smooth: cubic-bezier(0.38, 0, 0.215, 1);
+  --ease-slow-out: cubic-bezier(0, 1, 0.4, 1);
+  --anim-slide-offset: clamp(5rem, 4.6429rem + 1.7857vw, 6.25rem);
+}
+
+html[data-reveal-ready] [data-anim-text] [data-word] {
+  clip-path: inset(0 -0.1em);
+}
+html[data-reveal-ready] [data-anim-text] [data-char] {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+}
+html[data-reveal-ready] [data-anim-text][data-inview] [data-char],
+html[data-reveal-ready] [data-anim-parent][data-inview] [data-anim-text] [data-char] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.8s;
+  transition-delay: calc(10ms * var(--char-index, 0) + var(--extra-delay, 0s));
+}
+
+html[data-reveal-ready] [data-anim-slide] {
+  opacity: 0;
+  transform: translate3d(0, var(--anim-slide-offset), 0);
+  transition: transform 0.4s var(--ease-slow-out), opacity 0.4s var(--ease-slow-out);
+}
+html[data-reveal-ready] [data-anim-slide][data-inview],
+html[data-reveal-ready] [data-anim-parent][data-inview] [data-anim-slide] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 1.8s;
+  transition-delay: calc(80ms * var(--index, 0) + var(--extra-delay, 0s));
+}
+
+/* Horizontal scrollers without a visible bar (Our Coffees carousel). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

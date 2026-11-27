@@ -59,7 +59,6 @@ const config: Config = {
         pill: "99px",
       },
       keyframes: {
-        "ken-burns": { from: { transform: "scale(1)" }, to: { transform: "scale(1.3)" } },
         glow: {
           "0%": { transform: "scale(1)", opacity: "0.7" },
           "100%": { transform: "scale(1.6)", opacity: "0" },
@@ -72,8 +71,6 @@ const config: Config = {
         },
       },
       animation: {
-        // Duration is overridden per slide to match the slideshow interval.
-        "ken-burns": "ken-burns 5s linear forwards",
         glow: "glow 1.8s ease-out infinite",
         // Duration is set per instance from the slide count.
         marquee: "marquee 70s linear infinite",

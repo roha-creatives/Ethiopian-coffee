@@ -8,6 +8,9 @@ import { REVEAL_DURATION, REVEAL_KEYFRAMES, type RevealEffect } from "@/lib/reve
 // never cross that line, so anything on screen is also revealed once the page is scrolled
 // to the end. Watches the DOM so content added by client-side navigation is picked up too.
 //
+// It also starts the CSS-driven scroll-in motion (globals.css: [data-anim-text],
+// [data-anim-slide], [data-anim-parent]) by setting data-inview once, with the same offset.
+//
 // Animations run through the Web Animations API and revealed elements are tracked in a
 // WeakSet: the DOM React manages is never modified, so hydration can't mismatch, and a
 // finished animation (fill: both) persists through display toggles without replaying.
@@ -37,10 +40,28 @@ export default function RevealObserver() {
       { rootMargin: "0px 0px -10% 0px" },
     );
 
-    const observeWithin = (node: ParentNode) =>
+    // CSS motion: elements inside a [data-anim-parent] wait for their parent.
+    const ANIM = "[data-anim-parent], [data-anim-text], [data-anim-slide]";
+    const animIo = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.setAttribute("data-inview", "");
+          animIo.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    const observeAnim = (el: Element) => {
+      if (!el.hasAttribute("data-inview") && !el.parentElement?.closest("[data-anim-parent]")) animIo.observe(el);
+    };
+
+    const observeWithin = (node: ParentNode) => {
       node.querySelectorAll("[data-reveal]").forEach((el) => {
         if (!revealed.has(el)) io.observe(el);
       });
+      node.querySelectorAll(ANIM).forEach(observeAnim);
+    };
     observeWithin(document);
 
     let frame = 0;
@@ -63,6 +84,7 @@ export default function RevealObserver() {
         m.addedNodes.forEach((node) => {
           if (!(node instanceof Element)) return;
           if (node.hasAttribute("data-reveal") && !revealed.has(node)) io.observe(node);
+          if (node.matches(ANIM)) observeAnim(node);
           observeWithin(node);
         });
       }
@@ -71,6 +93,7 @@ export default function RevealObserver() {
 
     return () => {
       io.disconnect();
+      animIo.disconnect();
       mo.disconnect();
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);

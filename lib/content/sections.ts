@@ -22,6 +22,20 @@ export const videoShowcase = {
   image: images.warehouse,
 };
 
+/** Stacking-cards block (components/sections/OriginsStack.tsx): the giant wordmark behind the
+ *  cards, then the side notes either side of the stack. */
+export const originsStack = {
+  label: "Our Origins",
+  wordmark: "Origins",
+  heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
+  aside: {
+    eyebrow: "Specialty Only.",
+    copy: "Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
+  },
+  cardCta: "Explore the Origin",
+  cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
+};
+
 export const projectsIntro = {
   label: "Our Origins",
   heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",

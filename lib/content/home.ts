@@ -9,9 +9,6 @@ export const homeHero = {
   image: images.coffeeCeremony,
   primaryCta: { label: "Explore the Catalogue", href: "/coffees" } satisfies Cta,
   secondaryCta: { label: "Become an Importer", href: "/contact" } satisfies Cta,
-  slideshow: [images.cherryBasket, images.picking, images.parchment, images.roastedTins],
-  videoCaption: "From highland farms to your port, hand-selected, cupped, and documented at every step.",
-  tags: ["Sidama", "Yirgacheffe", "Guji", "Grade 1 Specialty", "Washed & Natural"],
 };
 
 // Icon rows ("Why Ethiopian Coffee", core values, key features).

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type RefObject } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Minus, Plus, RotateCcw } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { ADDIS_ABABA, CAMERA, ETHIOPIA_PATH, MAP_VIEWBOX, ZONES, project } from "@/lib/content/ethiopia-map";
 import { originPins } from "@/lib/content/projects";
@@ -109,10 +109,178 @@ function cameraAt(progress: number, width: number, height: number) {
   return { t, k, box, toPx: (x: number, y: number) => ({ x: (x - box.x) * k, y: (y - box.y) * k }) };
 }
 
+type Cam = { cx: number; cy: number; k: number };
+
+/** Camera as a viewBox and a map → stage-pixel projection. */
+function view(cam: Cam, width: number, height: number) {
+  const box = { x: cam.cx - width / (2 * cam.k), y: cam.cy - height / (2 * cam.k), width: width / cam.k, height: height / cam.k };
+  return { box, toPx: (x: number, y: number) => ({ x: (x - box.x) * cam.k, y: (y - box.y) * cam.k }) };
+}
+
+/**
+ * Phones: the map is a normal touch map instead of a scroll-driven one. It opens on the sourcing
+ * zones (the scroll zoom's end view); two fingers pinch-zoom and move it, a double tap zooms in,
+ * and the +/− and reset buttons do the same for anyone who can't pinch. As on embedded maps, one
+ * finger keeps scrolling the page (a short note says to use two fingers). Zoom runs from the
+ * whole country to 4× the opening view, and the centre stays over the map.
+ */
+function usePhoneMap(stageRef: RefObject<HTMLElement | null>, enabled: boolean, width: number, height: number, base: Cam) {
+  const [cam, setCam] = useState<Cam | null>(null);
+  const [nudge, setNudge] = useState(false);
+  const [used, setUsed] = useState(false);
+  const current = enabled && cam ? cam : base;
+  const camRef = useRef(current);
+  const baseRef = useRef(base);
+  const tween = useRef(0);
+  useEffect(() => {
+    camRef.current = current;
+    baseRef.current = base;
+  });
+
+  const limit = useCallback(
+    (c: Cam): Cam => {
+      const kMin = Math.min(width / MAP_VIEWBOX.width, height / MAP_VIEWBOX.height);
+      const kMax = baseRef.current.k * 4;
+      return {
+        k: clamp(c.k, kMin, kMax),
+        cx: clamp(c.cx, 0, MAP_VIEWBOX.width),
+        cy: clamp(c.cy, 0, MAP_VIEWBOX.height),
+      };
+    },
+    [width, height],
+  );
+
+  /** Eases to a camera (or back to the opening view when `to` is null). */
+  const animateTo = useCallback((to: Cam | null) => {
+    cancelAnimationFrame(tween.current);
+    const from = camRef.current;
+    const target = to ?? baseRef.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setCam(to);
+    const start = performance.now();
+    const step = (now: number) => {
+      const u = easeInOut(clamp((now - start) / 320));
+      setCam({ cx: lerp(from.cx, target.cx, u), cy: lerp(from.cy, target.cy, u), k: lerp(from.k, target.k, u) });
+      if (u < 1) tween.current = requestAnimationFrame(step);
+      else setCam(to);
+    };
+    tween.current = requestAnimationFrame(step);
+  }, []);
+
+  /** Zooms by `factor`, keeping the stage point `p` (px) fixed. */
+  const zoomAt = useCallback(
+    (factor: number, p = { x: width / 2, y: height / 2 }) => {
+      const c = camRef.current;
+      const k = limit({ ...c, k: c.k * factor }).k;
+      const mx = c.cx + (p.x - width / 2) / c.k;
+      const my = c.cy + (p.y - height / 2) / c.k;
+      setUsed(true);
+      animateTo(limit({ k, cx: mx - (p.x - width / 2) / k, cy: my - (p.y - height / 2) / k }));
+    },
+    [animateTo, limit, width, height],
+  );
+
+  const reset = useCallback(() => animateTo(null), [animateTo]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!enabled || !stage || !width) return;
+    type Pinch = { cam: Cam; d0: number; mx: number; my: number };
+    let pinch: Pinch | null = null;
+    let single: { x: number; y: number; t: number; moved: boolean } | null = null;
+    let lastTap = { x: 0, y: 0, t: 0 };
+    let nudgeTimer = 0;
+    let frame = 0;
+    let pending: Cam | null = null;
+
+    const local = (t: Touch) => {
+      const r = stage.getBoundingClientRect();
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    };
+    const pair = (e: TouchEvent) => {
+      const [a, b] = [local(e.touches[0]), local(e.touches[1])];
+      return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    };
+    const flush = () => {
+      frame = 0;
+      if (pending) setCam(pending);
+    };
+
+    const start = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        cancelAnimationFrame(tween.current);
+        const p = pair(e);
+        pinch = { cam: camRef.current, d0: p.d, mx: p.x, my: p.y };
+        single = null;
+        setNudge(false);
+        setUsed(true);
+      } else if (e.touches.length === 1) {
+        const p = local(e.touches[0]);
+        single = { ...p, t: performance.now(), moved: false };
+      }
+    };
+    const move = (e: TouchEvent) => {
+      if (pinch && e.touches.length >= 2) {
+        e.preventDefault();
+        const p = pair(e);
+        const c = pinch.cam;
+        const k = c.k * (p.d / pinch.d0);
+        // Map point that was under the fingers' midpoint stays under it.
+        const mx = c.cx + (pinch.mx - width / 2) / c.k;
+        const my = c.cy + (pinch.my - height / 2) / c.k;
+        pending = limit({ k, cx: mx - (p.x - width / 2) / k, cy: my - (p.y - height / 2) / k });
+        // Re-base when the zoom hits a limit, so moving on from there doesn't jump.
+        if (pending.k !== k) pinch = { cam: pending, d0: p.d, mx: p.x, my: p.y };
+        if (!frame) frame = requestAnimationFrame(flush);
+      } else if (single && e.touches.length === 1) {
+        const p = local(e.touches[0]);
+        if (!single.moved && Math.hypot(p.x - single.x, p.y - single.y) > 10) {
+          single.moved = true;
+          setNudge(true);
+          clearTimeout(nudgeTimer);
+          nudgeTimer = window.setTimeout(() => setNudge(false), 1600);
+        }
+      }
+    };
+    const end = (e: TouchEvent) => {
+      if (e.touches.length < 2) pinch = null;
+      if (!single || e.touches.length) return;
+      const now = performance.now();
+      const isTap = !single.moved && now - single.t < 250;
+      const onControl = (e.target as Element).closest("button");
+      if (isTap && !onControl) {
+        if (now - lastTap.t < 300 && Math.hypot(single.x - lastTap.x, single.y - lastTap.y) < 30) {
+          e.preventDefault();
+          zoomAt(2, single);
+          lastTap = { x: 0, y: 0, t: 0 };
+        } else lastTap = { x: single.x, y: single.y, t: now };
+      }
+      single = null;
+    };
+
+    stage.addEventListener("touchstart", start, { passive: false });
+    stage.addEventListener("touchmove", move, { passive: false });
+    stage.addEventListener("touchend", end, { passive: false });
+    stage.addEventListener("touchcancel", end);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(nudgeTimer);
+      stage.removeEventListener("touchstart", start);
+      stage.removeEventListener("touchmove", move);
+      stage.removeEventListener("touchend", end);
+      stage.removeEventListener("touchcancel", end);
+    };
+  }, [stageRef, enabled, width, height, limit, zoomAt]);
+
+  useEffect(() => () => cancelAnimationFrame(tween.current), []);
+
+  return { cam: current, zoomed: enabled && cam !== null, zoomAt, reset, nudge, used };
+}
+
 // Interactive origins map with scroll-driven zoom. The section header scrolls as normal; the map
 // row then holds in place (sticky) while scrolling zooms from the whole of Ethiopia to the
 // southern highlands and on to the sourcing zones, where the numbered, pulsing pins appear, then
-// releases into the next section. Zones, pins and the list beside the map stay in sync — hover,
+// releases into the next section. On phones it is a pinch-zoom map instead (see usePhoneMap). Zones, pins and the list beside the map stay in sync — hover,
 // focus or click any of them to select an origin; its photo pops up by its pin and its details
 // show in the card below the list.
 export default function OriginsMap({ index, surface = "tinted" }: { index: number; surface?: keyof typeof surfaces }) {
@@ -131,14 +299,26 @@ export default function OriginsMap({ index, surface = "tinted" }: { index: numbe
   }, []);
 
   const measured = size.width > 0 && size.height > 0;
-  const { t, box, toPx } = cameraAt(progress, size.width || MAP_VIEWBOX.width, size.height || MAP_VIEWBOX.height);
+  const stageW = size.width || MAP_VIEWBOX.width;
+  const stageH = size.height || MAP_VIEWBOX.height;
+  const scrolled = cameraAt(progress, stageW, stageH);
+  // Phones open on the scroll zoom's end view, then the camera is theirs to move.
+  const end = cameraAt(1, stageW, stageH);
+  const opening = { k: end.k, cx: end.box.x + end.box.width / 2, cy: end.box.y + end.box.height / 2 };
+  const phoneMap = usePhoneMap(stageRef, isPhone && measured, stageW, stageH, opening);
+  const { box, toPx } = isPhone ? view(phoneMap.cam, stageW, stageH) : scrolled;
+  const t = isPhone ? 1 : scrolled.t;
   const zonesIn = clamp((t - 0.15) / 0.3);
   const labelsIn = clamp((t - 0.25) / 0.2);
-  /** Pins show from the start as small pulsing location dots, growing into numbered pins. */
-  const pinsIn = clamp((t - 0.45) / 0.25);
+  /** Pins show from the start as small pulsing location dots, growing into numbered pins
+   *  (on phones, once zoomed in far enough for the numbers not to overlap). */
+  const pinsIn = isPhone ? (phoneMap.cam.k >= opening.k * 0.6 ? 1 : 0) : clamp((t - 0.45) / 0.25);
   const pinsNumbered = pinsIn > 0.5;
-  const hubIn = 1 - clamp((t - 0.55) / 0.2);
-  const hintIn = clamp((0.85 - t) / 0.25);
+  /** Addis Ababa: on phones it stays, so zooming out still shows the export hub. */
+  const hubIn = isPhone ? 1 : 1 - clamp((t - 0.55) / 0.2);
+  const hintIn = isPhone ? 0 : clamp((0.85 - t) / 0.25);
+  /** Phones: past the opening zoom the zone dots keep their on-screen size and spacing. */
+  const dot = isPhone ? Math.min(1, opening.k / phoneMap.cam.k) : 1;
 
   const hubPx = toPx(hub.x, hub.y);
   const anchor = toPx(pinPoints[active].x, pinPoints[active].y);
@@ -164,13 +344,13 @@ export default function OriginsMap({ index, surface = "tinted" }: { index: numbe
             data-sticky
             className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-gutter lg:motion-safe:sticky lg:motion-safe:top-[calc((100svh_-_min(640px,_100svh_-_4rem))_/_2)]"
           >
-            <div className="lg:w-[58%] max-lg:motion-safe:h-[220svh]">
+            <div className="lg:w-[58%] md:max-lg:motion-safe:h-[220svh]">
               <figure
                 data-sticky
-                className="relative h-[70svh] max-h-[560px] overflow-hidden rounded-3xl bg-background-accent lg:h-[min(640px,calc(100svh-4rem))] lg:max-h-none max-lg:motion-safe:sticky max-lg:motion-safe:top-[15svh]"
+                className="relative h-[70svh] max-h-[560px] overflow-hidden rounded-3xl bg-background-accent lg:h-[min(640px,calc(100svh-4rem))] lg:max-h-none md:max-lg:motion-safe:sticky md:max-lg:motion-safe:top-[15svh]"
                 {...reveal()}
               >
-                <div ref={stageRef} className="absolute inset-0">
+                <div ref={stageRef} className="absolute inset-0 max-md:touch-pan-y">
                   {/* Full-bleed vector map: 1px outlines, dot-textured sourcing zones. */}
                   <svg
                     viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
@@ -180,8 +360,8 @@ export default function OriginsMap({ index, surface = "tinted" }: { index: numbe
                     aria-label="Map of Ethiopia showing our sourcing zones and four coffee origins"
                   >
                     <defs>
-                      <pattern id={dotsId} width={3} height={3} patternUnits="userSpaceOnUse">
-                        <circle cx={1.5} cy={1.5} r={0.45} className="fill-brand-50" />
+                      <pattern id={dotsId} width={3 * dot} height={3 * dot} patternUnits="userSpaceOnUse">
+                        <circle cx={1.5 * dot} cy={1.5 * dot} r={0.45 * dot} className="fill-brand-50" />
                       </pattern>
                     </defs>
                     <path
@@ -315,6 +495,36 @@ export default function OriginsMap({ index, surface = "tinted" }: { index: numbe
                     </>
                   )}
                 </div>
+
+                {isPhone && measured && (
+                  <>
+                    <div className="absolute top-3 right-3 flex flex-col overflow-hidden rounded-xl bg-ink-10/95 shadow-lg">
+                      {[
+                        { label: "Zoom in", icon: Plus, onClick: () => phoneMap.zoomAt(1.6) },
+                        { label: "Zoom out", icon: Minus, onClick: () => phoneMap.zoomAt(1 / 1.6) },
+                        ...(phoneMap.zoomed ? [{ label: "Reset map", icon: RotateCcw, onClick: phoneMap.reset }] : []),
+                      ].map(({ label, icon: Icon, onClick }) => (
+                        <button
+                          key={label}
+                          type="button"
+                          onClick={onClick}
+                          aria-label={label}
+                          className="flex size-10 items-center justify-center border-b border-border text-primary last:border-b-0 active:bg-brand-50"
+                        >
+                          <Icon className="size-4" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                    <p
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-3 bottom-3 rounded-lg bg-ink-90/75 px-3 py-2 text-center text-small text-ink-10 transition-opacity duration-300 ${
+                        phoneMap.nudge || !phoneMap.used ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {phoneMap.nudge ? "Use two fingers to move the map" : "Pinch or double-tap to zoom"}
+                    </p>
+                  </>
+                )}
 
                 <p
                   aria-hidden="true"
