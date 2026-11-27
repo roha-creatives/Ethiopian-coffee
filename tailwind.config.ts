@@ -65,6 +65,15 @@ const config: Config = {
         },
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        // Coffee orbit (/coffees): the orbit turns, each chip turns back to stay upright, and
+        // the aurora behind it drifts (after esmee-drinks.de).
+        "orbit-spin": { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } },
+        "orbit-chip": { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(-360deg)" } },
+        aurora: {
+          "0%, 100%": { transform: "translate(-4%, -3%) rotate(0deg) scale(1.05)" },
+          "33%": { transform: "translate(3%, 2%) rotate(8deg) scale(1.12)" },
+          "66%": { transform: "translate(-2%, 4%) rotate(-6deg) scale(1.08)" },
+        },
         "pin-pulse": {
           "0%": { transform: "scale(1)", opacity: "0.8" },
           "100%": { transform: "scale(3.2)", opacity: "0" },
@@ -76,6 +85,9 @@ const config: Config = {
         marquee: "marquee 70s linear infinite",
         "fade-in": "fade-in 0.4s ease",
         // Origins map pins; delay is staggered per pin.
+        "orbit-spin": "orbit-spin 80s linear infinite",
+        "orbit-chip": "orbit-chip 80s linear infinite",
+        aurora: "aurora 30s ease-in-out infinite reverse",
         "pin-pulse": "pin-pulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite",
       },
     },
