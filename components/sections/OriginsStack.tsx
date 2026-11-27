@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import CoverImage from "@/components/ui/CoverImage";
-import SectionLabel from "@/components/ui/SectionLabel";
+import SplitText from "@/components/ui/SplitText";
 import { projectHref, projects } from "@/lib/content/projects";
 import { originsStack } from "@/lib/content/sections";
 
@@ -13,11 +13,10 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
  * Scroll state for the stack, written straight to CSS custom properties (no re-render per frame):
- * - `--padding-offset` on the section: how far the wordmark's sticky box reaches under the cards,
- *   so it stays pinned until the last card has landed (lightshiprv.com's formula: card height −
- *   heading margin − (wordmark height − 12vw)).
- * - `--sticky-progress` per card: 0 → 1 while the next card slides over it, from its top passing
- *   10vw + 10vh to its bottom passing the same line.
+ * - `--padding-offset` on the section: how far the title's sticky box reaches under the cards,
+ *   so it stays pinned until the last card has landed.
+ * - `--card-top`: where the cards pin, just under the pinned title.
+ * - `--sticky-progress` per card: 0 → 1 while the next card slides over it.
  * - `--progress` per side note: 0 → 1 as it travels from mid-viewport to the top.
  * Desktop only; below lg everything is a plain stack.
  */
@@ -27,25 +26,33 @@ function useStackScroll(rootRef: React.RefObject<HTMLElement | null>) {
     if (!root) return;
     const desktop = window.matchMedia("(min-width: 1025px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const wordmark = root.querySelector<HTMLElement>("[data-wordmark]");
     const heading = root.querySelector<HTMLElement>("[data-heading]");
     const list = root.querySelector<HTMLElement>("[data-list]");
     const cards = [...root.querySelectorAll<HTMLElement>("[data-card]")];
     const notes = [...root.querySelectorAll<HTMLElement>("[data-note]")];
-    if (!wordmark || !heading || !list || !cards.length) return;
+    if (!heading || !list || !cards.length) return;
 
     let frame = 0;
+    let cardTop = 0;
     const measure = () => {
       if (!desktop.matches) return root.style.setProperty("--padding-offset", "0px");
+      // The title pins at 10vh and the cards just under it (--card-top), so the title stays
+      // readable. Its sticky box is stretched so it lets go exactly when the last card lands,
+      // and both scroll away together.
+      root.style.setProperty("--padding-offset", "0px");
+      const titleTop = window.innerHeight * 0.1;
+      cardTop = titleTop + heading.offsetHeight + 56; // room for the covered cards to lift
+      root.style.setProperty("--card-top", `${cardTop}px`);
       const cardH = cards[0].offsetHeight;
       const marginBottom = parseFloat(getComputedStyle(heading).marginBottom) || 0;
-      const offset = cardH - marginBottom - (wordmark.offsetHeight - window.innerWidth * 0.12);
+      const offset = cardTop + cardH - titleTop - heading.offsetHeight - marginBottom;
       root.style.setProperty("--padding-offset", `${Math.max(0, offset)}px`);
     };
     const update = () => {
       frame = 0;
       const animate = desktop.matches && !reduce.matches;
-      const line = window.innerWidth * 0.1 + window.innerHeight * 0.1;
+      // A card starts shrinking just before it pins (as on lightshiprv.com, ~50px early).
+      const line = cardTop + 50;
       const listTop = list.getBoundingClientRect().top;
       const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
       cards.forEach((card, i) => {
@@ -86,17 +93,14 @@ function useStackScroll(rootRef: React.RefObject<HTMLElement | null>) {
 }
 
 // "(n) Our Green Coffees", adapted from lightshiprv.com's "This is the AE.1" stacking cards.
-// Desktop: a full-width wordmark pins near the top of the viewport; the origin cards (the
+// Desktop: the section title pins near the top of the viewport; the origin cards (the
 // middle two of four columns) pin just below it and slide over one another, each shrinking
 // to 85% and lifting as the next covers it. Side notes in the outer columns scroll past and
-// fade out. Below desktop the wordmark, cards and notes simply stack.
+// fade out. Below desktop the title, cards and notes simply stack.
 export default function OriginsStack({ index }: { index: number }) {
   const rootRef = useRef<HTMLElement>(null);
   useStackScroll(rootRef);
-  const { label, wordmark, heading, aside, cardCta, cta } = originsStack;
-  // Font size (in a 1000-wide viewBox) at which the word is about full width in Raleway
-  // ExtraBold (~0.62em per letter), so textLength only fine-tunes rather than squashes it.
-  const fontSize = Math.round(1000 / (wordmark.length * 0.62));
+  const { label, heading, aside, cardCta, cta } = originsStack;
 
   return (
     <section
@@ -104,33 +108,14 @@ export default function OriginsStack({ index }: { index: number }) {
       aria-labelledby="origins-stack-heading"
       className="my-[72px] flex flex-col [--padding-offset:0px] lg:my-28"
     >
-      <h2 id="origins-stack-heading" className="sr-only">
-        {label}: {heading}
-      </h2>
       <div className="relative flex flex-col">
-        {/* Giant wordmark, sized to the container like the AE.1 logo. */}
+        {/* Section title at the site's H2 size, pinned above the stack on desktop. */}
         <div
           data-heading
-          className="container-site my-12 lg:sticky lg:top-[10vh] lg:mt-0 lg:mb-12 lg:pb-[var(--padding-offset)]"
+          className="container-site mb-12 flex flex-col gap-gutter lg:sticky lg:top-[10vh] lg:pb-[var(--padding-offset)]"
         >
-          <svg
-            data-wordmark
-            viewBox={`0 0 1000 ${fontSize}`}
-            className="block w-full overflow-visible font-heading text-secondary"
-            aria-hidden="true"
-          >
-            <text
-              x="0"
-              y={Math.round(fontSize * 0.76)}
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-              fontSize={fontSize}
-              fontWeight="800"
-              fill="currentColor"
-            >
-              {wordmark}
-            </text>
-          </svg>
+          <div className="text-body text-text">({index})</div>
+          <SplitText id="origins-stack-heading" text={label} />
         </div>
 
         <div className="container-site relative z-[2] grid grid-cols-2 gap-x-gutter gap-y-12 lg:mt-[calc(var(--padding-offset)_*_-1)] lg:grid-cols-4 lg:gap-gutter">
@@ -140,7 +125,7 @@ export default function OriginsStack({ index }: { index: number }) {
                 key={origin.slug}
                 data-card
                 style={{ "--index": i } as CSSProperties}
-                className="relative aspect-[592/644] origin-top text-background [--sticky-progress:0] [clip-path:inset(0_round_16px)] lg:sticky lg:top-[20vh] lg:motion-safe:[transform:scale(calc(1_-_var(--sticky-progress)_*_0.15))_translate3d(0,calc(var(--sticky-progress)_*_-5%),0)]"
+                className="relative aspect-[592/644] origin-top text-background [--sticky-progress:0] [clip-path:inset(0_round_16px)] lg:sticky lg:top-[var(--card-top,20vh)] lg:motion-safe:[transform:scale(calc(1_-_var(--sticky-progress)_*_0.15))_translate3d(0,calc(var(--sticky-progress)_*_-5%),0)]"
               >
                 <CoverImage
                   src={origin.image}
@@ -167,7 +152,6 @@ export default function OriginsStack({ index }: { index: number }) {
           {/* Side notes: top of the left column, middle of the right; they fade as they rise. */}
           <div className="col-span-full flex max-lg:order-first lg:col-[1/2] lg:row-start-1 lg:items-start lg:pt-24">
             <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
-              <SectionLabel index={index} label={label} />
               <p className="font-heading text-h5 text-secondary/50">{heading}</p>
             </div>
           </div>

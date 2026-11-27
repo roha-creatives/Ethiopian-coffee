@@ -227,10 +227,10 @@ function CoffeeDialog({ coffee, onClose }: { coffee: Coffee | null; onClose: () 
 const AUTOPLAY_MS = 4500;
 
 /**
- * Advances one slide every AUTOPLAY_MS, looping back to the first after the last. Holds while
- * the pointer is over the carousel, focus is inside it, a tile's details are open, the carousel
- * is off screen or the tab is hidden; any slide change (arrows, dots, swipe) restarts the wait.
- * Off for reduced motion.
+ * Advances one slide every AUTOPLAY_MS on its own, looping back to the first after the last.
+ * Any slide change (arrows, dots, swipe, drag) or touch restarts the wait. It only holds while
+ * a tile's details are open, while keyboard focus is inside (so keyboard users can read), and
+ * while the carousel is off screen or the tab hidden.
  */
 function useAutoplay(
   rootRef: React.RefObject<HTMLElement | null>,
@@ -239,46 +239,37 @@ function useAutoplay(
   goTo: (i: number) => void,
   blocked: boolean,
 ) {
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [visible, setVisible] = useState(false);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
     io.observe(root);
-    const enter = (e: PointerEvent) => e.pointerType === "mouse" && setHovered(true);
-    const leave = (e: PointerEvent) => e.pointerType === "mouse" && setHovered(false);
-    const focusIn = () => setFocused(true);
-    const focusOut = (e: FocusEvent) => !root.contains(e.relatedTarget as Node) && setFocused(false);
-    // A touch restarts the wait, so the carousel never moves under a finger.
-    const touch = () => setTick((t) => t + 1);
-    const onVisibility = () => setTick((t) => t + 1);
-    root.addEventListener("pointerenter", enter);
-    root.addEventListener("pointerleave", leave);
-    root.addEventListener("focusin", focusIn);
+    // Mouse clicks on the arrows leave focus inside but not :focus-visible, so they don't hold it.
+    const onFocus = () => setKeyboardFocus(root.querySelector(":focus-visible") !== null);
+    const focusOut = (e: FocusEvent) => !root.contains(e.relatedTarget as Node) && setKeyboardFocus(false);
+    const restart = () => setTick((t) => t + 1);
+    root.addEventListener("focusin", onFocus);
     root.addEventListener("focusout", focusOut);
-    root.addEventListener("touchstart", touch, { passive: true });
-    document.addEventListener("visibilitychange", onVisibility);
+    root.addEventListener("touchstart", restart, { passive: true });
+    document.addEventListener("visibilitychange", restart);
     return () => {
       io.disconnect();
-      root.removeEventListener("pointerenter", enter);
-      root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("focusin", focusIn);
+      root.removeEventListener("focusin", onFocus);
       root.removeEventListener("focusout", focusOut);
-      root.removeEventListener("touchstart", touch);
-      document.removeEventListener("visibilitychange", onVisibility);
+      root.removeEventListener("touchstart", restart);
+      document.removeEventListener("visibilitychange", restart);
     };
   }, [rootRef]);
 
   useEffect(() => {
-    if (count < 2 || blocked || hovered || focused || !visible || document.hidden) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (count < 2 || blocked || keyboardFocus || !visible || document.hidden) return;
     const timer = window.setTimeout(() => goTo(active + 1 < count ? active + 1 : 0), AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  }, [active, count, goTo, blocked, hovered, focused, visible, tick]);
+  }, [active, count, goTo, blocked, keyboardFocus, visible, tick]);
 }
 
 // "Our Coffees", after lightshiprv.com's "Smart Systems. Smooth Journeys." block, with the

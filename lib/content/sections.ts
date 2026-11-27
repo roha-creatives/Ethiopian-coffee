@@ -22,11 +22,10 @@ export const videoShowcase = {
   image: images.warehouse,
 };
 
-/** Stacking-cards block (components/sections/OriginsStack.tsx): the giant wordmark behind the
+/** Stacking-cards block (components/sections/OriginsStack.tsx): the pinned title above the
  *  cards, then the side notes either side of the stack. */
 export const originsStack = {
   label: "Our Green Coffees",
-  wordmark: "Green Coffees",
   heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
   aside: {
     eyebrow: "Specialty Only.",
