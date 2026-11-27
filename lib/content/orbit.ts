@@ -7,7 +7,7 @@ import sidama from "@/public/images/orbit/sidama.png";
 import yirgacheffe from "@/public/images/orbit/yirgacheffe.png";
 import { CONTACT_FORM_HREF, type Cta } from "./site";
 
-// "Five origins in orbit" (components/sections/CoffeeOrbit.tsx, /coffees): the five sachets
+// "Five origins in one" (components/sections/CoffeeOrbit.tsx, /coffees): the five sachets
 // circling the Five in One box. Altitude and harvest come from the sachets' own copy.
 
 export type OrbitItem = {
@@ -28,7 +28,7 @@ export type OrbitItem = {
 export const orbitIntro = {
   eyebrow: "Five in One",
   heading: "Five origins",
-  accent: "in orbit.",
+  accent: "in one.",
   copy: "Drag to rotate the orbit. Click any sachet to meet its region, its harvest and the cup it brews, all in one Five in One box.",
   copyTouch: "Tap any sachet to meet its region, its harvest and the cup it brews, all in one Five in One box.",
   hint: "Drag to rotate · click any sachet",
