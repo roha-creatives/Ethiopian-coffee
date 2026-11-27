@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 export type Service = {
   slug: string;
@@ -19,7 +19,7 @@ export const roastedCollection = {
     label: "Our coffees",
     heading: "Roasted at Origin",
     copy: "The same lots, roasted to order in Addis Ababa and sealed at peak freshness. Retail-ready under the Ethiopian Coffee label, or under yours.",
-    cta: { label: "Request a sample", href: "/contact" } satisfies Cta,
+    cta: { label: "Request a sample", href: CONTACT_FORM_HREF } satisfies Cta,
   },
   items: [
     {

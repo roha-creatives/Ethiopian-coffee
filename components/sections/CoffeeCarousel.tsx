@@ -22,9 +22,10 @@ const RESUME_MS = 1200;
  * stops), and loops seamlessly. The tiles are rendered twice; once the first set has scrolled
  * fully out, the scroll position jumps back by one set width, which looks identical.
  *
- * The drift waits while someone swipes, drags or wheels the track (and for RESUME_MS after),
- * while an arrow or dot is easing to its tile, while a tile's details are open, while keyboard
- * focus is inside, and while the carousel is off screen or the tab hidden.
+ * The drift stops while the mouse is over the tiles (so a tile can be read and clicked), while
+ * someone swipes, drags or wheels the track (and for RESUME_MS after), while an arrow or dot is
+ * easing to its tile, while a tile's details are open, while keyboard focus is inside, and while
+ * the carousel is off screen or the tab hidden.
  */
 function useDriftCarousel(
   trackRef: React.RefObject<HTMLDivElement | null>,
@@ -47,6 +48,7 @@ function useDriftCarousel(
     if (!track || !root) return;
     let visible = false;
     let keyboardFocus = false;
+    let hovered = false;
     let frame = 0;
     let last = performance.now();
 
@@ -66,7 +68,7 @@ function useDriftCarousel(
       const { step, set } = geometry.current;
       // Someone (or an arrow's smooth scroll) moved the track: carry on from there.
       if (Math.abs(track.scrollLeft - pos.current) > 1.5) pos.current = track.scrollLeft;
-      const running = visible && !keyboardFocus && !blockedRef.current && !document.hidden && now > holdUntil.current;
+      const running = visible && !hovered && !keyboardFocus && !blockedRef.current && !document.hidden && now > holdUntil.current;
       if (running) {
         pos.current += DRIFT_PX_PER_S * dt;
         if (pos.current >= set) pos.current -= set;
@@ -82,6 +84,12 @@ function useDriftCarousel(
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) release();
     };
     const onPointerDown = (e: PointerEvent) => e.pointerType === "mouse" && hold();
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovered = true;
+    };
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovered = false;
+    };
     const onFocus = () => (keyboardFocus = root.querySelector(":focus-visible") !== null);
     const onFocusOut = (e: FocusEvent) => {
       if (!root.contains(e.relatedTarget as Node)) keyboardFocus = false;
@@ -96,6 +104,8 @@ function useDriftCarousel(
     track.addEventListener("touchend", release);
     track.addEventListener("touchcancel", release);
     track.addEventListener("pointerdown", onPointerDown);
+    track.addEventListener("pointerenter", onEnter);
+    track.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerup", release);
     track.addEventListener("wheel", onWheel, { passive: true });
     root.addEventListener("focusin", onFocus);
@@ -109,6 +119,8 @@ function useDriftCarousel(
       track.removeEventListener("touchend", release);
       track.removeEventListener("touchcancel", release);
       track.removeEventListener("pointerdown", onPointerDown);
+      track.removeEventListener("pointerenter", onEnter);
+      track.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointerup", release);
       track.removeEventListener("wheel", onWheel);
       root.removeEventListener("focusin", onFocus);
@@ -211,7 +223,7 @@ function CoffeeTile({ coffee, onOpen }: { coffee: Coffee; onOpen: () => void }) 
       <CoverImage
         src={coffee.image}
         alt=""
-        sizes="(min-width: 700px) 50vw, 75vw"
+        sizes="(min-width: 1025px) 33vw, (min-width: 700px) 50vw, 75vw"
         className="absolute! inset-0 -z-10 rounded-2xl after:absolute after:inset-0 after:bg-ink-90/30"
       />
       <div className="flex h-full justify-between @max-[399px]:flex-col @max-[399px]:items-start @max-[399px]:gap-2 @min-[400px]:items-end @min-[400px]:gap-gutter">
@@ -295,7 +307,8 @@ function CoffeeDialog({ coffee, onClose }: { coffee: Coffee | null; onClose: () 
 
 // "Our Coffees", after lightshiprv.com's "Smart Systems. Smooth Journeys." block, with the
 // intro split in two: label and headline (letters rising into place) on the left, copy and
-// button on the right. Under it a carousel two tiles wide (three-quarter tiles below 700px)
+// button on the right. Under it a carousel three tiles wide (two on tablets, three-quarter
+// tiles below 700px)
 // that starts on the content edge and bleeds off the right of the page. Tiles slide up in
 // sequence as the carousel enters view, then it drifts on its own in one smooth, endless loop
 // (see useDriftCarousel); arrows and dots sit under it. Swipe, drag or use the arrows; each tile opens its details.
@@ -332,7 +345,7 @@ export default function CoffeeCarousel() {
           role="region"
           aria-roledescription="carousel"
           aria-label={intro.label}
-          className="scrollbar-none grid cursor-grab auto-cols-[calc(75%_-_6px)] grid-flow-col gap-gutter overflow-x-auto overscroll-x-contain px-[max(24px,calc((100%_-_1440px)_/_2))] select-none min-[700px]:auto-cols-[calc(50%_-_12px)]"
+          className="scrollbar-none grid cursor-grab auto-cols-[calc(75%_-_6px)] grid-flow-col gap-gutter overflow-x-auto overscroll-x-contain px-[max(24px,calc((100%_-_1440px)_/_2))] select-none min-[700px]:auto-cols-[calc(50%_-_12px)] lg:auto-cols-[calc((100%_-_48px)_/_3)]"
         >
           {/* Two copies for the seamless loop; the second is hidden from assistive tech and
               keyboard focus. */}

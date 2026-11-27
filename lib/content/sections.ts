@@ -2,7 +2,7 @@
 // differs per page and is passed by each page; everything else lives here so one edit
 // updates every page.
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 export const aboutIntro = {
   label: "Our Story",
@@ -57,7 +57,7 @@ export const whyChooseUs = {
 };
 
 /** CTA on every dark feature band (Why Choose Us, Key Features). */
-export const featureBandCta: Cta = { label: "Request a Sample", href: "/contact" };
+export const featureBandCta: Cta = { label: "Request a Sample", href: CONTACT_FORM_HREF };
 
 export const testimonialsIntro = {
   label: "Founder’s Promise",
@@ -72,7 +72,7 @@ export const testimonialsIntro = {
 export const faqIntro = {
   label: "Have Questions?",
   heading: "Everything Importers Ask Us First.",
-  cta: { label: "Get in Touch", href: "/contact" } satisfies Cta,
+  cta: { label: "Get in Touch", href: CONTACT_FORM_HREF } satisfies Cta,
   image: images.parchment,
   imageAlt: "Sun-dried parchment coffee ready for milling and export",
 };

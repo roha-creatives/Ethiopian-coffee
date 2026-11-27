@@ -1,5 +1,5 @@
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 // Ways to buy (ethiopiancoffee.net/products). Prices are quoted per lot and volume.
 export type PricingPlan = {
@@ -14,11 +14,11 @@ export const customPlan = {
   name: "Private Label",
   tagline: "Your Brand, Our Coffee",
   description: "Green or roasted, packed under your own brand. We handle sourcing, roasting, packaging, and export documentation end to end.",
-  cta: { label: "Discuss Private Label", href: "/contact" } satisfies Cta,
+  cta: { label: "Discuss Private Label", href: CONTACT_FORM_HREF } satisfies Cta,
   image: images.packLineDark,
 };
 
-const sampleCta: Cta = { label: "Request a Sample", href: "/contact" };
+const sampleCta: Cta = { label: "Request a Sample", href: CONTACT_FORM_HREF };
 
 export const pricingPlans: PricingPlan[] = [
   {

@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { Coffee, Droplets, Mountain, Sparkles } from "lucide-react";
 import type { ZoneSlug } from "@/lib/content/ethiopia-map";
 import { images } from "@/lib/images";
+import { CONTACT_FORM_HREF } from "./site";
 import type { Feature } from "./home";
 
 export type ProjectDetail = {
@@ -139,5 +140,5 @@ export function getProjectWithDetail(slug: string): ProjectWithDetail | undefine
 }
 
 export function projectHref(project: Project): string {
-  return project.detail ? `/origins/${project.slug}` : "/contact";
+  return project.detail ? `/origins/${project.slug}` : CONTACT_FORM_HREF;
 }
