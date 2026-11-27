@@ -28,12 +28,15 @@ import hananOffering from "@/public/images/brand/hanan-offering.webp";
 import singleOriginWholeBean from "@/public/images/brand/single-origin-whole-bean.webp";
 import singleOriginGround from "@/public/images/brand/single-origin-ground.webp";
 import privateLabel from "@/public/images/brand/private-label.webp";
+import fiveInOne from "@/public/images/brand/five-in-one.png";
 
 export const images = {
   /** Our Coffees tiles (navy bags trio, white bags quartet, bag and cups at the espresso bar). */
   singleOriginWholeBean,
   singleOriginGround,
   privateLabel,
+  /** Five in One box: Buna sleeve with Guji, Yirgacheffe, Kafa and Sidama drip sachets. */
+  fiveInOne,
   cherryBasket,
   cherryBranch,
   picking,

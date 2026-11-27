@@ -58,5 +58,14 @@ export const roastedCollection = {
         "Green or roasted, packed under your own brand. We handle sourcing, roasting, packaging, and export documentation end to end.",
       image: images.privateLabel,
     },
+    {
+      slug: "five-in-one",
+      title: "Five in One",
+      subtitle: "5 drip coffee sachets",
+      tags: ["5 × 18g", "Drip sachets", "Gift box"],
+      excerpt:
+        "Five Ethiopian origins in one box: Sidama, Kafa, Yirgacheffe, Guji, and our secret House Blend. One drip sachet of each, so you can taste your way across the birthplace of coffee, one cup at a time.",
+      image: images.fiveInOne,
+    },
   ] satisfies Service[],
 };
