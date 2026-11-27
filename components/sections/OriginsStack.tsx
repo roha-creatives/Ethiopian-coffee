@@ -93,14 +93,14 @@ function useStackScroll(rootRef: React.RefObject<HTMLElement | null>) {
 }
 
 // "(n) Our Green Coffees", adapted from lightshiprv.com's "This is the AE.1" stacking cards.
-// Desktop: the section title pins near the top of the viewport; the origin cards (the
+// Desktop: the large centred title pins near the top of the viewport; the origin cards (the
 // middle two of four columns) pin just below it and slide over one another, each shrinking
 // to 85% and lifting as the next covers it. Side notes in the outer columns scroll past and
 // fade out. Below desktop the title, cards and notes simply stack.
 export default function OriginsStack({ index }: { index: number }) {
   const rootRef = useRef<HTMLElement>(null);
   useStackScroll(rootRef);
-  const { label, heading, aside, cardCta, cta } = originsStack;
+  const { label, heading, aside, guji, cardCta, cta } = originsStack;
 
   return (
     <section
@@ -109,13 +109,18 @@ export default function OriginsStack({ index }: { index: number }) {
       className="my-[72px] flex flex-col [--padding-offset:0px] lg:my-28"
     >
       <div className="relative flex flex-col">
-        {/* Section title at the site's H2 size, pinned above the stack on desktop. */}
+        {/* Large centred title (after the AE.1 wordmark, scaled down), pinned above the stack
+            on desktop. */}
         <div
           data-heading
-          className="container-site mb-12 flex flex-col gap-gutter lg:sticky lg:top-[10vh] lg:pb-[var(--padding-offset)]"
+          className="container-site mb-12 flex flex-col items-center gap-4 text-center lg:sticky lg:top-[10vh] lg:pb-[var(--padding-offset)]"
         >
           <div className="text-body text-text">({index})</div>
-          <SplitText id="origins-stack-heading" text={label} />
+          <SplitText
+            id="origins-stack-heading"
+            text={label}
+            className="text-[clamp(2.75rem,7vw,7rem)] leading-[1.05] font-extrabold tracking-[-0.03em]"
+          />
         </div>
 
         <div className="container-site relative z-[2] grid grid-cols-2 gap-x-gutter gap-y-12 lg:mt-[calc(var(--padding-offset)_*_-1)] lg:grid-cols-4 lg:gap-gutter">
@@ -125,7 +130,7 @@ export default function OriginsStack({ index }: { index: number }) {
                 key={origin.slug}
                 data-card
                 style={{ "--index": i } as CSSProperties}
-                className="relative aspect-[592/644] origin-top text-background [--sticky-progress:0] [clip-path:inset(0_round_16px)] lg:sticky lg:top-[var(--card-top,20vh)] lg:motion-safe:[transform:scale(calc(1_-_var(--sticky-progress)_*_0.15))_translate3d(0,calc(var(--sticky-progress)_*_-5%),0)]"
+                className="relative aspect-[592/644] origin-top lg:h-[calc(100vh_-_var(--card-top,20vh)_-_32px)] lg:max-w-full lg:self-center text-background [--sticky-progress:0] [clip-path:inset(0_round_16px)] lg:sticky lg:top-[var(--card-top,20vh)] lg:motion-safe:[transform:scale(calc(1_-_var(--sticky-progress)_*_0.15))_translate3d(0,calc(var(--sticky-progress)_*_-5%),0)]"
               >
                 <CoverImage
                   src={origin.image}
@@ -162,6 +167,13 @@ export default function OriginsStack({ index }: { index: number }) {
               <Button href={cta.href} variant="muted" arrow>
                 {cta.label}
               </Button>
+            </div>
+          </div>
+          {/* Third note, bottom of the left column: it passes beside Guji, the third card. */}
+          <div className="col-span-full flex lg:col-[1/2] lg:row-start-1 lg:items-end lg:pb-24">
+            <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
+              <p className="font-body text-subtitle text-secondary">{guji.eyebrow}</p>
+              <p className="font-heading text-h5 text-secondary/50">{guji.copy}</p>
             </div>
           </div>
         </div>

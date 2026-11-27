@@ -31,6 +31,11 @@ export const originsStack = {
     eyebrow: "Specialty Only.",
     copy: "Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
   },
+  /** Side note that scrolls past beside the third card (Guji). */
+  guji: {
+    eyebrow: "Guji Highlands.",
+    copy: "Virgin soils up to 2,350 masl: naturals bursting with blueberry and stone fruit, washed lots structured and floral.",
+  },
   cardCta: "Explore the Coffee",
   cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
 };

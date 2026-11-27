@@ -29,7 +29,7 @@ export const roastedCollection = {
       tags: ["250g – 2kg", "Light", "Medium", "Dark"],
       excerpt:
         "Single-origin arabica roasted to order and sealed in one-way-valve bags at peak freshness. Choose your origin and roast curve.",
-      image: images.packBeansNavy,
+      image: images.singleOriginWholeBean,
     },
     {
       slug: "single-origin-ground",
@@ -38,7 +38,7 @@ export const roastedCollection = {
       tags: ["250g – 2kg", "Light", "Medium", "Dark"],
       excerpt:
         "The same lots, ground for your brew method the day they are roasted, with an easy home-brewing guide on every pack.",
-      image: images.packLight,
+      image: images.singleOriginGround,
     },
     {
       slug: "kaldi-gift-collection",
@@ -56,7 +56,7 @@ export const roastedCollection = {
       tags: ["Custom", "To specification"],
       excerpt:
         "Green or roasted, packed under your own brand. We handle sourcing, roasting, packaging, and export documentation end to end.",
-      image: images.packLineDark,
+      image: images.privateLabel,
     },
   ] satisfies Service[],
 };

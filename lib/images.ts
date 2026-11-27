@@ -25,8 +25,15 @@ import exportWarehouse from "@/public/images/brand/export-warehouse.jpg";
 import hananWindow from "@/public/images/brand/hanan-window.webp";
 import hananServing from "@/public/images/brand/hanan-serving.webp";
 import hananOffering from "@/public/images/brand/hanan-offering.webp";
+import singleOriginWholeBean from "@/public/images/brand/single-origin-whole-bean.webp";
+import singleOriginGround from "@/public/images/brand/single-origin-ground.webp";
+import privateLabel from "@/public/images/brand/private-label.webp";
 
 export const images = {
+  /** Our Coffees tiles (navy bags trio, white bags quartet, bag and cups at the espresso bar). */
+  singleOriginWholeBean,
+  singleOriginGround,
+  privateLabel,
   cherryBasket,
   cherryBranch,
   picking,
