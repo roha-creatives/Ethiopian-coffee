@@ -14,12 +14,12 @@ export const SITE_NAME = "Ethiopian Coffee by Hanan Tarq";
 export const DEFAULT_DESCRIPTION =
   "Grade 1 specialty Arabica from Sidama, Yirgacheffe and Guji: green for import, roasted at origin in Addis Ababa, or private label. Founded by Hanan Tarq.";
 
-/** The site-wide share card (app/opengraph-image.jpg, cropped from the coffee ceremony photo). */
+/** The site-wide share card (app/opengraph-image.jpg, rendered from scripts/share-card.html). */
 const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Hanan Tarq, founder of Ethiopian Coffee, savouring a cup at a traditional Ethiopian coffee ceremony",
+  alt: "Ethiopian Coffee by Hanan Tarq: From the birthplace of coffee, ኑ ቡና ጠጡ. Grade 1 Sidama, Yirgacheffe and Guji, beside a photo of Hanan Tarq at a coffee ceremony.",
 };
 
 type PageSeo = {
