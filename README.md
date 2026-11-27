@@ -27,8 +27,8 @@ npm run dev     # http://localhost:3000
 | `/`                   | Home                                               | Home              |
 | `/about`              | Our story, the founder, the mark, where we ship    | About             |
 | `/coffees`            | Roasted Collection                                 | Coffees           |
-| `/origins`            | Our four origins and the origins map               | Origins           |
-| `/origins/[slug]`     | Sidama Bombe, Yirgacheffe, Guji, Sidama Classic    | Origins submenu   |
+| `/origins`            | Our three origins and the origins map               | Origins           |
+| `/origins/[slug]`     | Sidama Bombe, Yirgacheffe, Guji                    | Origins submenu   |
 | `/contact`            | Contact details and export inquiry form            | Contact           |
 | `/design-guidelines`  | Colours, type and components (internal reference)  | System            |
 | `/gallery`            | Photo gallery                                      | Footer only       |

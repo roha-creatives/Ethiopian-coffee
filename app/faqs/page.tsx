@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import FaqSection from "@/components/sections/FaqSection";
 import PageHero from "@/components/sections/PageHero";
 import { pages } from "@/lib/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: pages.faqs.title,
   description: pages.faqs.description,
-};
+  path: "/faqs",
+});
 
 // faqs.json
 export default function FaqsPage() {

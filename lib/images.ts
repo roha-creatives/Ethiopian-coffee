@@ -25,8 +25,18 @@ import exportWarehouse from "@/public/images/brand/export-warehouse.jpg";
 import hananWindow from "@/public/images/brand/hanan-window.webp";
 import hananServing from "@/public/images/brand/hanan-serving.webp";
 import hananOffering from "@/public/images/brand/hanan-offering.webp";
+import singleOriginWholeBean from "@/public/images/brand/single-origin-whole-bean.webp";
+import singleOriginGround from "@/public/images/brand/single-origin-ground.webp";
+import privateLabel from "@/public/images/brand/private-label.webp";
+import fiveInOne from "@/public/images/brand/five-in-one.png";
 
 export const images = {
+  /** Our Coffees tiles (navy bags trio, white bags quartet, bag and cups at the espresso bar). */
+  singleOriginWholeBean,
+  singleOriginGround,
+  privateLabel,
+  /** Five in One box: Buna sleeve with Guji, Yirgacheffe, Kafa and Sidama drip sachets. */
+  fiveInOne,
   cherryBasket,
   cherryBranch,
   picking,
@@ -56,6 +66,3 @@ export const images = {
 
 /** YouTube video behind every play button (still the template's clip; replace with a brand video). */
 export const KIT_VIDEO_ID = "VhBl3dHT5SY";
-
-/** Home hero video (card play button, and the floating one on phones). */
-export const HERO_VIDEO_ID = "L7ahUGlB8S0";

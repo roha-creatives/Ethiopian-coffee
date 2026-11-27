@@ -7,11 +7,13 @@ import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import { pages } from "@/lib/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: pages.origins.title,
   description: pages.origins.description,
-};
+  path: "/origins",
+});
 
 // our-project.json (section numbering as in the kit, including the repeated "(2)").
 export default function ProjectsPage() {

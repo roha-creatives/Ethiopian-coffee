@@ -40,7 +40,7 @@ export const inquiryForm = {
     },
     {
       label: "Roasted Collection",
-      options: ["Roasted, Whole Bean", "Roasted, Ground", "Kaldi Gift Tins", "Private Label"],
+      options: ["Roasted, Whole Bean", "Roasted, Ground", "Kaldi Gift Tins", "Five in One Box", "Private Label"],
     },
   ],
   interestFallback: "Mixed / Not sure yet",};

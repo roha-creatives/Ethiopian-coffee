@@ -66,9 +66,14 @@ export default function ContactSection() {
           />
         </div>
 
-        <FormCard title={inquiryForm.heading}>
-          <ContactForm />
-        </FormCard>
+        {/* Target of every "Request a sample" / "Export Inquiry" button (CONTACT_FORM_HREF). The
+            scroll margin lands it about a third of the way down the screen, so the contact
+            details and WhatsApp button stay in view above the form. */}
+        <div id="inquiry-form" className="scroll-mt-[30vh]">
+          <FormCard title={inquiryForm.heading}>
+            <ContactForm />
+          </FormCard>
+        </div>
       </div>
     </section>
   );

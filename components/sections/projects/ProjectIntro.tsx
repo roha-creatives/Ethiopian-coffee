@@ -1,6 +1,7 @@
 import CoverImage from "@/components/ui/CoverImage";
 import IntroColumn from "@/components/ui/IntroColumn";
 import type { ProjectWithDetail } from "@/lib/content/projects";
+import { CONTACT_FORM_HREF } from "@/lib/content/site";
 
 // project-detail.json section 2: 50% photo card (30px radius, fills the row height) beside a
 // 40% intro column. The kit's card has no height of its own; stacked layouts fall back to
@@ -19,7 +20,7 @@ export default function ProjectIntro({ project }: { project: ProjectWithDetail }
           label={project.summary}
           heading={project.title}
           copy={project.detail.intro}
-          cta={{ label: "Request a Sample", href: "/contact" }}
+          cta={{ label: "Request a Sample", href: CONTACT_FORM_HREF }}
           className="lg:w-[40%]"
         />
       </div>

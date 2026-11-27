@@ -1,17 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import { Award, FileCheck, Globe, Sprout } from "lucide-react";
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 // Home hero (ethiopiancoffee.net). Badge and intro copy are shared: see site.ts.
 export const homeHero = {
   title: "Ethiopian Coffee by Hanan Tarq",
   image: images.coffeeCeremony,
   primaryCta: { label: "Explore the Catalogue", href: "/coffees" } satisfies Cta,
-  secondaryCta: { label: "Become an Importer", href: "/contact" } satisfies Cta,
-  slideshow: [images.cherryBasket, images.picking, images.parchment, images.roastedTins],
-  videoCaption: "From highland farms to your port, hand-selected, cupped, and documented at every step.",
-  tags: ["Sidama", "Yirgacheffe", "Guji", "Grade 1 Specialty", "Washed & Natural"],
+  secondaryCta: { label: "Become an Importer", href: CONTACT_FORM_HREF } satisfies Cta,
 };
 
 // Icon rows ("Why Ethiopian Coffee", core values, key features).
@@ -55,6 +52,6 @@ export type Testimonial = { quote: string; name: string; role: string };
 export const featuredTestimonial: Testimonial = {
   quote:
     "Every bag that leaves Addis Ababa carries her signature, a personal guarantee that what is inside is authentic, hand-selected, and world-class.",
-  name: "Hanan Tariq",
+  name: "Hanan Tarq",
   role: "– Founder & Brand Ambassador",
 };

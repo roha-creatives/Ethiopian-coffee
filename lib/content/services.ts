@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 export type Service = {
   slug: string;
@@ -16,10 +16,10 @@ export type Service = {
  *  home and services pages. No detail pages: every row links to the contact page. */
 export const roastedCollection = {
   intro: {
-    label: "Our Coffees",
+    label: "Our coffees",
     heading: "Roasted at Origin",
     copy: "The same lots, roasted to order in Addis Ababa and sealed at peak freshness. Retail-ready under the Ethiopian Coffee label, or under yours.",
-    cta: { label: "Request a Sample", href: "/contact" } satisfies Cta,
+    cta: { label: "Request a sample", href: CONTACT_FORM_HREF } satisfies Cta,
   },
   items: [
     {
@@ -29,7 +29,7 @@ export const roastedCollection = {
       tags: ["250g – 2kg", "Light", "Medium", "Dark"],
       excerpt:
         "Single-origin arabica roasted to order and sealed in one-way-valve bags at peak freshness. Choose your origin and roast curve.",
-      image: images.packBeansNavy,
+      image: images.singleOriginWholeBean,
     },
     {
       slug: "single-origin-ground",
@@ -38,7 +38,7 @@ export const roastedCollection = {
       tags: ["250g – 2kg", "Light", "Medium", "Dark"],
       excerpt:
         "The same lots, ground for your brew method the day they are roasted, with an easy home-brewing guide on every pack.",
-      image: images.packLight,
+      image: images.singleOriginGround,
     },
     {
       slug: "kaldi-gift-collection",
@@ -56,7 +56,16 @@ export const roastedCollection = {
       tags: ["Custom", "To specification"],
       excerpt:
         "Green or roasted, packed under your own brand. We handle sourcing, roasting, packaging, and export documentation end to end.",
-      image: images.packLineDark,
+      image: images.privateLabel,
+    },
+    {
+      slug: "five-in-one",
+      title: "Five in One",
+      subtitle: "5 drip coffee sachets",
+      tags: ["5 × 18g", "Drip sachets", "Gift box"],
+      excerpt:
+        "Five Ethiopian origins in one box: Sidama, Kafa, Yirgacheffe, Guji, and our secret House Blend. One drip sachet of each, so you can taste your way across the birthplace of coffee, one cup at a time.",
+      image: images.fiveInOne,
     },
   ] satisfies Service[],
 };

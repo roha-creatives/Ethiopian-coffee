@@ -4,9 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import Button from "@/components/ui/Button";
 import CoverImage from "@/components/ui/CoverImage";
 import SplitCoverImage from "@/components/ui/SplitCoverImage";
-import HeroBadge from "@/components/ui/HeroBadge";
 import HeroOverlay from "@/components/ui/HeroOverlay";
-import { hero } from "@/lib/content/site";
 import { reveal } from "@/lib/reveal";
 
 const variants = {
@@ -28,7 +26,7 @@ type PageHeroProps = {
   splitImage?: boolean;
 };
 
-// Inner-page banner: photo with a Background Accent tint and readability gradients, badge + page title (H1) +
+// Inner-page banner: photo with a Background Accent tint and readability gradients, page title (H1) +
 // intro bottom-left, breadcrumb bottom-right.
 export default function PageHero({
   title,
@@ -50,7 +48,6 @@ export default function PageHero({
 
       <div className="container-site flex flex-col justify-end gap-16 max-md:justify-center lg:flex-row lg:justify-between lg:gap-gutter">
         <div className="flex w-full flex-col items-start justify-end gap-gutter overflow-hidden lg:w-[660px]">
-          <HeroBadge reveal={{ delay: 300 }}>{hero.badge}</HeroBadge>
           <h1 className="w-full text-ink-10">{title}</h1>
           <p className="mb-paragraph w-full text-big-text indent-lead text-background md:w-[92%]" {...reveal(200)}>
             {intro}

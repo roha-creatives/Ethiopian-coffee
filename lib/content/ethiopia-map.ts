@@ -43,7 +43,7 @@ export const ETHIOPIA_PATH = toPath(ETHIOPIA_OUTLINE);
 /** Roasting and export hub. */
 export const ADDIS_ABABA = { name: "Addis Ababa", note: "Roasting & export hub", lat: 9.03, lon: 38.74 };
 
-/** Sourcing zones holding the four origins: simplified (≈0.1°) outlines for a stylised map. */
+/** Sourcing zones holding the three origins: simplified (≈0.1°) outlines for a stylised map. */
 export const ZONES = [
   {
     slug: "sidama",
@@ -76,7 +76,7 @@ export const ZONES = [
 export type ZoneSlug = (typeof ZONES)[number]["slug"];
 
 /** Camera stops for the scroll zoom, as centre + size in map units: the whole country, the
- *  southern highlands with Addis Ababa, then the sourcing zones around the four origins. */
+ *  southern highlands with Addis Ababa, then the sourcing zones around the three origins. */
 export const CAMERA = [
   { cx: MAP_VIEWBOX.width / 2, cy: MAP_VIEWBOX.height / 2, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height },
   { cx: 345, cy: 415, width: 360, height: 290 },

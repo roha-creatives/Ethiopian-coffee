@@ -2,7 +2,7 @@
 // differs per page and is passed by each page; everything else lives here so one edit
 // updates every page.
 import { images } from "@/lib/images";
-import type { Cta } from "./site";
+import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 export const aboutIntro = {
   label: "Our Story",
@@ -22,6 +22,24 @@ export const videoShowcase = {
   image: images.warehouse,
 };
 
+/** Stacking-cards block (components/sections/OriginsStack.tsx): the pinned title above the
+ *  cards, then the side notes either side of the stack. */
+export const originsStack = {
+  label: "Our Green Coffees",
+  heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
+  aside: {
+    eyebrow: "Specialty Only.",
+    copy: "Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
+  },
+  /** Side note that scrolls past beside the third card (Guji). */
+  guji: {
+    eyebrow: "Guji Highlands.",
+    copy: "Virgin soils up to 2,350 masl: naturals bursting with blueberry and stone fruit, washed lots structured and floral.",
+  },
+  cardCta: "Explore the Coffee",
+  cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
+};
+
 export const projectsIntro = {
   label: "Our Origins",
   heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
@@ -39,12 +57,12 @@ export const whyChooseUs = {
 };
 
 /** CTA on every dark feature band (Why Choose Us, Key Features). */
-export const featureBandCta: Cta = { label: "Request a Sample", href: "/contact" };
+export const featureBandCta: Cta = { label: "Request a Sample", href: CONTACT_FORM_HREF };
 
 export const testimonialsIntro = {
   label: "Founder’s Promise",
   heading: "Authentic, Hand-Selected, World-Class",
-  copy: "Ethiopian Coffee is the vision of Hanan Tariq, taking Ethiopian excellence seriously and presenting it to the world without compromise.",
+  copy: "Ethiopian Coffee is the vision of Hanan Tarq, taking Ethiopian excellence seriously and presenting it to the world without compromise.",
   cta: { label: "Her Full Story", href: "/about" } satisfies Cta,
   /** Spotlight card photo: the coffee ceremony, framed 30% down (CoverImage "upper") so her face,
    *  cup and hands stay in the wide card. */
@@ -54,7 +72,7 @@ export const testimonialsIntro = {
 export const faqIntro = {
   label: "Have Questions?",
   heading: "Everything Importers Ask Us First.",
-  cta: { label: "Get in Touch", href: "/contact" } satisfies Cta,
+  cta: { label: "Get in Touch", href: CONTACT_FORM_HREF } satisfies Cta,
   image: images.parchment,
   imageAlt: "Sun-dried parchment coffee ready for milling and export",
 };
@@ -73,7 +91,7 @@ export const vision = {
 /** Interactive origins map (components/sections/OriginsMap.tsx). */
 export const originsMap = {
   label: "Where We Source",
-  heading: "Four Origins, One Highland Belt",
+  heading: "Three Origins, One Highland Belt",
   copy: "Every origin ships as Grade 1 first, with Grade 2 on request, washed or natural, green or roasted at origin.",
   scrollHint: "Scroll to explore",
 };
