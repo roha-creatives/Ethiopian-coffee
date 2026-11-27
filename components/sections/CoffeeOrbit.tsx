@@ -9,10 +9,11 @@ import { orbitCore, orbitIntro, orbitItems, type OrbitItem } from "@/lib/content
 
 /** Desktop is interactive (drag + JS spin); at 900px and below a CSS spin takes over. */
 const DESKTOP = "(min-width: 901px)";
-/** Radius of each chip's orbit, as % of the orbit box (slightly uneven, as on esmee-drinks.de). */
-const RADII = [46, 48, 45, 47, 46];
+/** Radius of each chip's orbit, as % of the orbit box (slightly uneven, as on esmee-drinks.de;
+ *  a little tighter than theirs because our chips carry a full sachet, not a swatch). */
+const RADII = [43, 45, 42, 44, 43];
 /** Orbit radius on phones, relative to desktop. */
-const PHONE_SCALE = 0.72;
+const PHONE_SCALE = 0.8;
 /** Idle spin, in degrees per second (esmee: 0.05° a frame). */
 const IDLE_DEG_PER_S = 3;
 
@@ -144,9 +145,10 @@ function usePhoneScale() {
   return scale;
 }
 
-// Glass pill on the orbit: sachet thumbnail in a ring of its own colour, name and a short note.
-// Positions are recomputed from the rotation, so the chips stay upright on desktop; on phones
-// the whole orbit spins in CSS and each chip spins back the other way to stay upright.
+// Orbiting product: the sachet itself, large, over a glass pill with its name and note (the
+// pill's ring dot is the sachet's own colour). Positions are recomputed from the rotation, so the
+// chips stay upright on desktop; on phones the whole orbit spins in CSS and each chip spins back
+// the other way to stay upright.
 function OrbitChip({
   item,
   index,
@@ -176,26 +178,36 @@ function OrbitChip({
       onFocus={() => onHover(true)}
       onBlur={() => onHover(false)}
       aria-label={`${item.name}: ${item.note}`}
-      className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-pill border border-white/70 bg-[linear-gradient(rgba(255,255,255,0.55),rgba(255,255,255,0.12))] bg-background/70 py-3.5 pr-[22px] pl-3.5 text-left whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_6px_18px_-8px_rgba(11,20,36,0.18),0_2px_6px_-2px_rgba(11,20,36,0.08)] backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[scale,box-shadow] duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] outline-none hover:scale-105 hover:shadow-[0_22px_50px_-22px_rgba(11,20,36,0.3),0_6px_18px_-10px_rgba(11,20,36,0.14)] focus-visible:ring-2 focus-visible:ring-brand-70 max-[900px]:gap-[7px] max-[900px]:bg-background/95 max-[900px]:py-[7px] max-[900px]:pr-3 max-[900px]:pl-[7px] max-[900px]:motion-safe:animate-orbit-chip"
+      className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-brand-70 max-[900px]:gap-1 max-[900px]:motion-safe:animate-orbit-chip"
       style={{ left: `${50 + Math.cos(a) * r}%`, top: `${50 + Math.sin(a) * r}%` }}
     >
-      <span
-        className="relative size-11 shrink-0 overflow-hidden rounded-full bg-ink-10 max-[900px]:size-[26px]"
-        style={{ boxShadow: `0 0 0 2px #fff, 0 0 0 3.5px ${item.color}, 0 3px 8px rgba(11,20,36,0.2)` }}
-      >
-        <Image src={item.image} alt="" fill sizes="48px" className="scale-[1.15] object-contain" />
+      <span className="relative block h-[200px] w-[150px] transition-[scale] duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06] max-[900px]:h-[78px] max-[900px]:w-[58px]">
+        <Image
+          src={item.image}
+          alt=""
+          fill
+          sizes="(min-width: 901px) 150px, 58px"
+          className="object-contain drop-shadow-[0_14px_18px_rgba(11,20,36,0.28)]"
+        />
       </span>
-      <span>
-        <span className="block font-heading text-[18px] leading-[1.1] font-bold text-secondary max-[900px]:text-[12.5px]">
-          <span className="max-[900px]:hidden">{item.name}</span>
-          <span className="min-[901px]:hidden">{item.short}</span>
+      <span className="flex items-center gap-2.5 rounded-pill border border-white/70 bg-[linear-gradient(rgba(255,255,255,0.55),rgba(255,255,255,0.12))] bg-background/70 py-2 pr-4 pl-2.5 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_6px_18px_-8px_rgba(11,20,36,0.18),0_2px_6px_-2px_rgba(11,20,36,0.08)] backdrop-blur-[18px] backdrop-saturate-[1.4] transition-shadow duration-300 group-hover:shadow-[0_22px_50px_-22px_rgba(11,20,36,0.3),0_6px_18px_-10px_rgba(11,20,36,0.14)] max-[900px]:gap-1.5 max-[900px]:bg-background/95 max-[900px]:py-1 max-[900px]:pr-2 max-[900px]:pl-1.5">
+        <span
+          className="size-2.5 shrink-0 rounded-full max-[900px]:size-1.5"
+          style={{ background: item.color, boxShadow: "0 0 0 2px #fff" }}
+        />
+        <span className="text-left">
+          <span className="block font-heading text-[16px] leading-[1.1] font-bold text-secondary max-[900px]:text-[10.5px]">
+            <span className="max-[900px]:hidden">{item.name}</span>
+            <span className="min-[901px]:hidden">{item.short}</span>
+          </span>
+          <span className="mt-0.5 block text-[9.5px] tracking-[0.22em] text-text uppercase max-[900px]:hidden">{item.note}</span>
         </span>
-        <span className="mt-0.5 block text-[10px] tracking-[0.22em] text-text uppercase max-[900px]:hidden">{item.note}</span>
       </span>
     </button>
   );
 }
 
+/** `number` is the sachet's place on the orbit; 0 for the box at the centre. */
 function OrbitDialog({ item, number, onClose }: { item: OrbitItem | null; number: number; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -226,7 +238,7 @@ function OrbitDialog({ item, number, onClose }: { item: OrbitItem | null; number
           <div className="relative min-h-[210px] bg-[radial-gradient(circle_at_35%_25%,rgba(246,242,234,0.95),rgba(246,242,234,0)_65%),linear-gradient(135deg,#E9F0F3_0%,#B5C4D8_60%,#6F88AD_100%)]">
             <Image src={item.image} alt={item.name} fill sizes="240px" className="object-contain p-6" />
             <span className="absolute top-[18px] left-[18px] grid size-14 place-items-center rounded-full bg-background/90 font-heading text-[16px] shadow-[0_6px_18px_-8px_rgba(11,20,36,0.18)]">
-              N° {String(number).padStart(2, "0")}
+              {number ? `N° ${String(number).padStart(2, "0")}` : "5 in 1"}
             </span>
           </div>
           <div className="flex flex-col gap-3 p-[clamp(20px,3vw,30px)]">
@@ -263,8 +275,8 @@ function OrbitDialog({ item, number, onClose }: { item: OrbitItem | null; number
 
 // "Five origins in orbit", adapted from esmee-drinks.de's "Eight ingredients in orbit" block.
 // A centred head (eyebrow, two-line headline whose second line is accented, a hint), then a
-// square stage up to 1000px: two dashed rings, the House Blend sachet in a glowing core, and the
-// five sachets as glass chips spaced evenly around it. On desktop the orbit turns slowly on its
+// square stage up to 1000px: two dashed rings, the Five in One box in a glowing core, and the
+// five sachets (large, over glass name pills) spaced evenly around it. On desktop the orbit turns slowly on its
 // own, can be dragged round (with momentum), and a hovered chip draws a spoke to the centre. At
 // 900px and below the stage shrinks, the orbit spins in CSS (80s a turn) and the chips show short
 // names. Any chip, or the core, opens a card with the sachet, its facts and its story. A soft
@@ -352,19 +364,20 @@ export default function CoffeeOrbit() {
           <div className="pointer-events-none absolute inset-[8%] rounded-full border border-dashed border-brand-70/20" />
           <div className="pointer-events-none absolute inset-[22%] rounded-full border border-dashed border-ink-70/10" />
 
-          {/* Centre: the House Blend sachet in a glowing core. */}
+          {/* Centre: the Five in One box in a glowing core. */}
           <button
             type="button"
-            onClick={() => setOpen({ item: orbitCore, number: orbitItems.length + 1 })}
+            onClick={() => setOpen({ item: orbitCore, number: 0 })}
             aria-label={`${orbitCore.name}: ${orbitCore.note}`}
-            className="group absolute inset-[30%] grid place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_25%,rgba(246,242,234,0.95)_0%,rgba(246,242,234,0)_65%),linear-gradient(135deg,#E9F0F3_0%,#B5C4D8_60%,#6F88AD_100%)] shadow-[inset_0_2px_0_rgba(255,255,255,0.4),inset_0_-20px_30px_rgba(11,20,36,0.12),0_60px_100px_-40px_rgba(11,20,36,0.45),0_40px_80px_-28px_rgba(11,20,36,0.4)] outline-none focus-visible:ring-2 focus-visible:ring-brand-70"
+            className="group absolute inset-[30%] grid max-[900px]:inset-[34%] place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_25%,rgba(246,242,234,0.95)_0%,rgba(246,242,234,0)_65%),linear-gradient(135deg,#E9F0F3_0%,#B5C4D8_60%,#6F88AD_100%)] shadow-[inset_0_2px_0_rgba(255,255,255,0.4),inset_0_-20px_30px_rgba(11,20,36,0.12),0_60px_100px_-40px_rgba(11,20,36,0.45),0_40px_80px_-28px_rgba(11,20,36,0.4)] outline-none focus-visible:ring-2 focus-visible:ring-brand-70"
           >
             <span className="relative block h-[82%] w-[70%] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105">
               <Image src={orbitCore.image} alt="" fill sizes="(min-width: 901px) 300px, 120px" className="object-contain drop-shadow-[0_18px_24px_rgba(11,20,36,0.3)]" />
             </span>
             <span className="absolute bottom-[9%] left-1/2 flex -translate-x-1/2 flex-col items-center rounded-pill bg-primary/80 px-4 py-1.5 text-[8.5px] tracking-[0.24em] whitespace-nowrap text-ink-10 uppercase backdrop-blur-md max-[900px]:bottom-[6%] max-[900px]:px-2.5 max-[900px]:py-1 max-[900px]:text-[7px]">
               <strong className="font-heading text-[15px] leading-none font-semibold tracking-normal normal-case max-[900px]:text-[11px]">
-                {orbitCore.name}
+                <span className="max-[900px]:hidden">{orbitCore.name}</span>
+                <span className="min-[901px]:hidden">{orbitCore.short}</span>
               </strong>
               <span className="max-[900px]:hidden">{orbitCore.note}</span>
             </span>

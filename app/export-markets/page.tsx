@@ -4,11 +4,13 @@ import PageHero from "@/components/sections/PageHero";
 import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import TestimonialWall from "@/components/sections/TestimonialWall";
 import { pages } from "@/lib/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: pages.exportMarkets.title,
   description: pages.exportMarkets.description,
-};
+  path: "/export-markets",
+});
 
 // testimonials.json
 export default function TestimonialsPage() {

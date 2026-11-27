@@ -9,6 +9,7 @@ import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import { galleryImages } from "@/lib/content/gallery";
 import { getProjectWithDetail, projects } from "@/lib/content/projects";
+import { pageMetadata } from "@/lib/seo";
 
 // Only projects with detail copy get a page; proxy.ts 404s any other slug.
 export async function generateStaticParams() {
@@ -18,7 +19,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/origins/[slug]">): Promise<Metadata> {
   const project = getProjectWithDetail((await params).slug);
   if (!project) return {};
-  return { title: project.title, description: project.detail.intro };
+  // "Sidama Bombe, Bombe, Bensa, Sidama. White florals, peach, … grown at 2,050 – 2,300 masl."
+  return pageMetadata({
+    title: project.title,
+    description: `${project.title}, ${project.summary}. ${project.detail.tagline}`,
+    path: `/origins/${project.slug}`,
+    image: { src: project.image, alt: `${project.title} coffee, ${project.summary}` },
+  });
 }
 
 // project-detail.json. The params read sits inside <Suspense> so client navigations to the

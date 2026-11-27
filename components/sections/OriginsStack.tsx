@@ -119,7 +119,7 @@ export default function OriginsStack({ index }: { index: number }) {
           <SplitText
             id="origins-stack-heading"
             text={label}
-            className="text-[clamp(2.75rem,7vw,7rem)] leading-[1.05] font-extrabold tracking-[-0.03em]"
+            className="text-[clamp(2.75rem,7vw,7rem)] leading-[1.05] font-bold tracking-[-0.03em]"
           />
         </div>
 

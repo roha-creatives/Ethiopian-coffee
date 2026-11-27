@@ -5,11 +5,13 @@ import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import { pages } from "@/lib/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: pages.waysToBuy.title,
   description: pages.waysToBuy.description,
-};
+  path: "/ways-to-buy",
+});
 
 // pricing-plans.json
 export default function PricingPage() {

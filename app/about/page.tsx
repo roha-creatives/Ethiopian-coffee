@@ -8,11 +8,13 @@ import PageHero from "@/components/sections/PageHero";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import { images } from "@/lib/images";
 import { pages } from "@/lib/content/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: pages.about.title,
   description: pages.about.description,
-};
+  path: "/about",
+});
 
 // about-us.json, with The Founder and The Mark after Our Story and Where We Ship in place of
 // Why Choose Us. Backgrounds alternate page / Greyscale 10% down to the video band.

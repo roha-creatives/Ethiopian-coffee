@@ -7,8 +7,8 @@ import sidama from "@/public/images/orbit/sidama.png";
 import yirgacheffe from "@/public/images/orbit/yirgacheffe.png";
 import { CONTACT_FORM_HREF, type Cta } from "./site";
 
-// "Five origins in orbit" (components/sections/CoffeeOrbit.tsx, /coffees): the Five in One
-// sachets circling the House Blend. Altitude and harvest come from the sachets' own copy.
+// "Five origins in orbit" (components/sections/CoffeeOrbit.tsx, /coffees): the five sachets
+// circling the Five in One box. Altitude and harvest come from the sachets' own copy.
 
 export type OrbitItem = {
   slug: string;
@@ -36,25 +36,25 @@ export const orbitIntro = {
   cta: { label: "Request a sample", href: CONTACT_FORM_HREF } satisfies Cta,
 };
 
-/** The sachet at the centre. */
+/** The box at the centre: the whole Five in One. */
 export const orbitCore: OrbitItem = {
-  slug: "house-blend",
-  name: "House Blend",
-  short: "House",
-  note: "Our secret recipe",
-  color: "#B5C4D8",
-  image: houseBlend,
-  lede: "Rooted in Ethiopia, refined through the art of roasting.",
-  body: "The fifth sachet is ours alone: a house recipe drawn from our highland lots and roasted in Addis Ababa. We keep the blend a secret; the cup speaks for it, round, balanced and made to be poured again.",
+  slug: "five-in-one",
+  name: "Five in One Box",
+  short: "Five in One",
+  note: "5 drip sachets",
+  color: "#152441",
+  image: fiveInOneBox,
+  lede: "Every origin, one box.",
+  body: "Sidama, Kafa, Yirgacheffe, Guji and our secret House Blend, one 18g drip sachet of each. Hang it over a cup, pour, and taste your way across the birthplace of coffee, one cup at a time.",
   facts: [
-    { label: "Origin", value: "Ethiopian highlands" },
-    { label: "Recipe", value: "Kept secret" },
-    { label: "Roasted", value: "Addis Ababa" },
-    { label: "Sachet", value: "18g drip" },
+    { label: "Inside", value: "5 drip sachets" },
+    { label: "Each", value: "18g" },
+    { label: "Origins", value: "4 + House Blend" },
+    { label: "Brew", value: "Pour-over, in the cup" },
   ],
 };
 
-/** The sachets on the orbit, in order around it. */
+/** The five sachets on the orbit, in order around it. */
 export const orbitItems: OrbitItem[] = [
   {
     slug: "sidama",
@@ -121,19 +121,19 @@ export const orbitItems: OrbitItem[] = [
     ],
   },
   {
-    slug: "five-in-one",
-    name: "Five in One Box",
-    short: "The box",
-    note: "5 drip sachets",
-    color: "#152441",
-    image: fiveInOneBox,
-    lede: "Every origin, one box.",
-    body: "Sidama, Kafa, Yirgacheffe, Guji and our secret House Blend, one 18g drip sachet of each. Hang it over a cup, pour, and taste your way across the birthplace of coffee, one cup at a time.",
+    slug: "house-blend",
+    name: "House Blend",
+    short: "House",
+    note: "Our secret recipe",
+    color: "#B5C4D8",
+    image: houseBlend,
+    lede: "Rooted in Ethiopia, refined through the art of roasting.",
+    body: "The fifth sachet is ours alone: a house recipe drawn from our highland lots and roasted in Addis Ababa. We keep the blend a secret; the cup speaks for it, round, balanced and made to be poured again.",
     facts: [
-      { label: "Inside", value: "5 drip sachets" },
-      { label: "Each", value: "18g" },
-      { label: "Origins", value: "4 + House Blend" },
-      { label: "Brew", value: "Pour-over, in the cup" },
+      { label: "Origin", value: "Ethiopian highlands" },
+      { label: "Recipe", value: "Kept secret" },
+      { label: "Roasted", value: "Addis Ababa" },
+      { label: "Sachet", value: "18g drip" },
     ],
   },
 ];
