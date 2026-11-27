@@ -16,10 +16,10 @@ export type Service = {
  *  home and services pages. No detail pages: every row links to the contact page. */
 export const roastedCollection = {
   intro: {
-    label: "Our Coffees",
+    label: "Our coffees",
     heading: "Roasted at Origin",
     copy: "The same lots, roasted to order in Addis Ababa and sealed at peak freshness. Retail-ready under the Ethiopian Coffee label, or under yours.",
-    cta: { label: "Request a Sample", href: "/contact" } satisfies Cta,
+    cta: { label: "Request a sample", href: "/contact" } satisfies Cta,
   },
   items: [
     {

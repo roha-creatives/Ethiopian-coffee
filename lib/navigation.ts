@@ -15,7 +15,6 @@ export const mainNav: NavItem[] = [
       { label: "Sidama Bombe", href: "/origins/sidama-bombe" },
       { label: "Yirgacheffe", href: "/origins/yirgacheffe" },
       { label: "Guji", href: "/origins/guji" },
-      { label: "Sidama Classic", href: "/origins/sidama-classic" },
     ],
   },
   {

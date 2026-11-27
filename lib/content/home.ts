@@ -52,6 +52,6 @@ export type Testimonial = { quote: string; name: string; role: string };
 export const featuredTestimonial: Testimonial = {
   quote:
     "Every bag that leaves Addis Ababa carries her signature, a personal guarantee that what is inside is authentic, hand-selected, and world-class.",
-  name: "Hanan Tariq",
+  name: "Hanan Tarq",
   role: "– Founder & Brand Ambassador",
 };

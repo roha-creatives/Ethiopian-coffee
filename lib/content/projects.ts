@@ -40,7 +40,7 @@ type Origin = {
   zone: ZoneSlug;
 };
 
-// The four origins (ethiopiancoffee.net/products).
+// The three origins (ethiopiancoffee.net/products).
 const origins: Origin[] = [
   {
     slug: "sidama-bombe",
@@ -90,22 +90,6 @@ const origins: Origin[] = [
     coords: { lat: 5.65, lon: 38.95 }, // Guji Zone, Oromia
     zone: "guji",
   },
-  {
-    slug: "sidama-classic",
-    title: "Sidama Classic",
-    region: "Sidama Region",
-    grade: "Grade 1 & 2",
-    process: "Washed & Natural",
-    altitude: "1,700 – 2,200 masl",
-    notes: "Red berry, sweet citrus, chocolate, winey",
-    bestFor: "Espresso blends, French press, cold brew",
-    intro:
-      "Full and layered, from the volcanic soils and ideal microclimate of the Sidama highlands. A dependable, complex cup that anchors blends and shines alone, our highest-volume origin.",
-    image: images.dryingBeds,
-    introImage: images.parchment,
-    coords: { lat: 6.95, lon: 38.4 }, // Sidama Region (Hawassa highlands)
-    zone: "sidama",
-  },
 ];
 
 export const projects: Project[] = origins.map((o) => ({
@@ -132,7 +116,7 @@ export type OriginPin = Pick<
   "slug" | "title" | "region" | "grade" | "process" | "altitude" | "notes" | "coords" | "zone" | "image"
 >;
 
-/** The four origins as map pins (see components/sections/OriginsMap.tsx). */
+/** The three origins as map pins (see components/sections/OriginsMap.tsx). */
 export const originPins: OriginPin[] = origins.map(
   ({ slug, title, region, grade, process, altitude, notes, coords, zone, image }) => ({
     slug,

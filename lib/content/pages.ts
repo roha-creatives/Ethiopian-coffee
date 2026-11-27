@@ -7,7 +7,7 @@ export type PageInfo = { title: string; intro: string; image: StaticImageData; d
 export const pages = {
   about: {
     title: "About Us",
-    intro: "The story behind the mark, a specialty-only exporter and roaster founded by Hanan Tariq, from the birthplace of coffee.",
+    intro: "The story behind the mark, a specialty-only exporter and roaster founded by Hanan Tarq, from the birthplace of coffee.",
     image: images.hananOffering,
     description: "Ethiopian Coffee by Hanan Tarq, a specialty-only exporter and roaster from the birthplace of coffee.",
   },
@@ -19,9 +19,9 @@ export const pages = {
   },
   origins: {
     title: "Our Origins",
-    intro: "Four origins across Ethiopia’s southern highlands, Sidama Bombe, Yirgacheffe, Guji and Sidama, each lot documented from farm to port.",
+    intro: "Three origins across Ethiopia’s southern highlands, Sidama Bombe, Yirgacheffe and Guji, each lot documented from farm to port.",
     image: images.cherryBranch,
-    description: "Grade 1 specialty lots from Sidama Bombe, Yirgacheffe, Guji, and Sidama.",
+    description: "Grade 1 specialty lots from Sidama Bombe, Yirgacheffe, and Guji.",
   },
   gallery: {
     title: "Gallery",

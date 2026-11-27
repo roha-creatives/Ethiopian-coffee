@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import CoverImage from "@/components/ui/CoverImage";
-import SectionLabel from "@/components/ui/SectionLabel";
 import SplitText from "@/components/ui/SplitText";
 import { roastedCollection } from "@/lib/content/services";
 
@@ -224,34 +223,99 @@ function CoffeeDialog({ coffee, onClose }: { coffee: Coffee | null; onClose: () 
   );
 }
 
-// "(n) Our Coffees", adapted from lightshiprv.com's "Smart Systems. Smooth Journeys." block:
-// a centred headline whose letters rise into place, a button under it, then a carousel two
-// tiles wide (three-quarter tiles below 700px) that starts on the content edge and bleeds off
-// the right of the page. Tiles slide up in sequence as the carousel enters view; arrows and
-// dots sit under it. Swipe, drag or use the arrows; each tile opens its details.
-export default function CoffeeCarousel({ index }: { index: number }) {
+/** Time on each slide before the carousel moves on by itself. */
+const AUTOPLAY_MS = 4500;
+
+/**
+ * Advances one slide every AUTOPLAY_MS, looping back to the first after the last. Holds while
+ * the pointer is over the carousel, focus is inside it, a tile's details are open, the carousel
+ * is off screen or the tab is hidden; any slide change (arrows, dots, swipe) restarts the wait.
+ * Off for reduced motion.
+ */
+function useAutoplay(
+  rootRef: React.RefObject<HTMLElement | null>,
+  active: number,
+  count: number,
+  goTo: (i: number) => void,
+  blocked: boolean,
+) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
+    io.observe(root);
+    const enter = (e: PointerEvent) => e.pointerType === "mouse" && setHovered(true);
+    const leave = (e: PointerEvent) => e.pointerType === "mouse" && setHovered(false);
+    const focusIn = () => setFocused(true);
+    const focusOut = (e: FocusEvent) => !root.contains(e.relatedTarget as Node) && setFocused(false);
+    // A touch restarts the wait, so the carousel never moves under a finger.
+    const touch = () => setTick((t) => t + 1);
+    const onVisibility = () => setTick((t) => t + 1);
+    root.addEventListener("pointerenter", enter);
+    root.addEventListener("pointerleave", leave);
+    root.addEventListener("focusin", focusIn);
+    root.addEventListener("focusout", focusOut);
+    root.addEventListener("touchstart", touch, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io.disconnect();
+      root.removeEventListener("pointerenter", enter);
+      root.removeEventListener("pointerleave", leave);
+      root.removeEventListener("focusin", focusIn);
+      root.removeEventListener("focusout", focusOut);
+      root.removeEventListener("touchstart", touch);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [rootRef]);
+
+  useEffect(() => {
+    if (count < 2 || blocked || hovered || focused || !visible || document.hidden) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => goTo(active + 1 < count ? active + 1 : 0), AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [active, count, goTo, blocked, hovered, focused, visible, tick]);
+}
+
+// "Our Coffees", after lightshiprv.com's "Smart Systems. Smooth Journeys." block, with the
+// intro split in two: label and headline (letters rising into place) on the left, copy and
+// button on the right. Under it a carousel two tiles wide (three-quarter tiles below 700px)
+// that starts on the content edge and bleeds off the right of the page. Tiles slide up in
+// sequence as the carousel enters view, then it advances on its own (see useAutoplay); arrows
+// and dots sit under it. Swipe, drag or use the arrows; each tile opens its details.
+export default function CoffeeCarousel() {
   const { intro, items } = roastedCollection;
   const trackRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const { stops, active, goTo } = useCarousel(trackRef);
   useMouseDrag(trackRef);
   const [open, setOpen] = useState<Coffee | null>(null);
+  useAutoplay(carouselRef, active, stops.length, goTo, open !== null);
 
   return (
     <section className="my-[72px] flex flex-col gap-12 overflow-hidden lg:my-28 lg:gap-16">
-      <div className="container-site">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-gutter text-center">
-          <SectionLabel index={index} label={intro.label} reveal />
-          <SplitText text={intro.heading} className="text-h1" />
-          <p className="max-w-xl text-big-text text-text" data-anim-slide style={{ "--extra-delay": "0.1s" } as CSSProperties}>
+      <div className="container-site flex flex-col gap-gutter md:flex-row md:items-center md:justify-between lg:gap-12">
+        <div className="flex flex-col gap-2 md:w-[45%]">
+          <p className="font-body text-subtitle text-accent" data-anim-slide>
+            {intro.label}
+          </p>
+          <SplitText text={intro.heading} />
+        </div>
+        <div className="flex flex-col items-start gap-gutter md:w-[48%] lg:w-[42%]">
+          <p className="text-big-text text-text" data-anim-slide style={{ "--extra-delay": "0.1s" } as CSSProperties}>
             {intro.copy}
           </p>
-          <Button href={intro.cta.href} variant="muted" arrow className="mt-4" reveal={{ delay: 200 }}>
+          <Button href={intro.cta.href} size="lg" reveal={{ delay: 200 }}>
             {intro.cta.label}
           </Button>
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 pb-8" data-anim-parent>
+      <div ref={carouselRef} className="flex flex-col gap-6 pb-8" data-anim-parent>
         <div
           ref={trackRef}
           role="region"

@@ -12,7 +12,7 @@ import { reveal } from "@/lib/reveal";
 
 const hub = project(ADDIS_ABABA.lon, ADDIS_ABABA.lat);
 const pinPoints = originPins.map((pin) => project(pin.coords.lon, pin.coords.lat));
-/** The four origins sit within ~1.5° of each other; pop-ups open away from the cluster's centre. */
+/** The three origins sit within ~1.5° of each other; pop-ups open away from the cluster's centre. */
 const clusterX = pinPoints.reduce((sum, p) => sum + p.x, 0) / pinPoints.length;
 
 /** Section background, so the block can alternate with its neighbours on any page. */
@@ -357,7 +357,7 @@ export default function OriginsMap({ index, surface = "tinted" }: { index: numbe
                     preserveAspectRatio={measured ? "none" : "xMidYMid meet"}
                     className="absolute inset-0 size-full"
                     role="group"
-                    aria-label="Map of Ethiopia showing our sourcing zones and four coffee origins"
+                    aria-label="Map of Ethiopia showing our sourcing zones and three coffee origins"
                   >
                     <defs>
                       <pattern id={dotsId} width={3 * dot} height={3 * dot} patternUnits="userSpaceOnUse">

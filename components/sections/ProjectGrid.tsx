@@ -31,10 +31,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   );
 }
 
-// 4 columns desktop, 2 tablet, 1 mobile; no column gap, 24px row gap below desktop.
+// 3 columns desktop (one per origin), 2 tablet, 1 mobile; no column gap, 24px row gap below desktop.
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
-    <div className="grid gap-y-gutter md:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
+    <div className="grid gap-y-gutter md:grid-cols-2 lg:grid-cols-3 lg:gap-y-0">
       {projects.map((project, i) => (
         <ProjectCard key={project.slug} project={project} index={i} />
       ))}

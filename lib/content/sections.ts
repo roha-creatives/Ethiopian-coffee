@@ -25,14 +25,14 @@ export const videoShowcase = {
 /** Stacking-cards block (components/sections/OriginsStack.tsx): the giant wordmark behind the
  *  cards, then the side notes either side of the stack. */
 export const originsStack = {
-  label: "Our Origins",
-  wordmark: "Origins",
+  label: "Our Green Coffees",
+  wordmark: "Green Coffees",
   heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
   aside: {
     eyebrow: "Specialty Only.",
     copy: "Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
   },
-  cardCta: "Explore the Origin",
+  cardCta: "Explore the Coffee",
   cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
 };
 
@@ -58,7 +58,7 @@ export const featureBandCta: Cta = { label: "Request a Sample", href: "/contact"
 export const testimonialsIntro = {
   label: "Founder’s Promise",
   heading: "Authentic, Hand-Selected, World-Class",
-  copy: "Ethiopian Coffee is the vision of Hanan Tariq, taking Ethiopian excellence seriously and presenting it to the world without compromise.",
+  copy: "Ethiopian Coffee is the vision of Hanan Tarq, taking Ethiopian excellence seriously and presenting it to the world without compromise.",
   cta: { label: "Her Full Story", href: "/about" } satisfies Cta,
   /** Spotlight card photo: the coffee ceremony, framed 30% down (CoverImage "upper") so her face,
    *  cup and hands stay in the wide card. */
@@ -87,7 +87,7 @@ export const vision = {
 /** Interactive origins map (components/sections/OriginsMap.tsx). */
 export const originsMap = {
   label: "Where We Source",
-  heading: "Four Origins, One Highland Belt",
+  heading: "Three Origins, One Highland Belt",
   copy: "Every origin ships as Grade 1 first, with Grade 2 on request, washed or natural, green or roasted at origin.",
   scrollHint: "Scroll to explore",
 };

@@ -13,16 +13,17 @@ export const metadata: Metadata = {
   title: { absolute: "Ethiopian Coffee by Hanan Tarq | Specialty Coffee Exporter, Ethiopia" },
 };
 
-// Sections numbered (2)–(9) after the hero: the origins map, then Our Origins (stacking cards)
-// and Our Coffees (carousel), both adapted from lightshiprv.com, then the video band.
+// After the hero: Our Coffees (carousel) and Our Green Coffees (stacking cards), both adapted
+// from lightshiprv.com, then the origins map, Our Story and the video band. Numbered (3)–(9);
+// the Our Coffees intro carries no number.
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <AboutIntro />
-      <OriginsMap index={3} surface="page" />
-      <OriginsStack index={4} />
-      <CoffeeCarousel index={5} />
+      <CoffeeCarousel />
+      <OriginsStack index={3} />
+      <OriginsMap index={4} surface="page" />
+      <AboutIntro index={5} cta={false} />
       <VideoShowcase index={6} />
       <WhyChooseUs index={7} />
       <TestimonialSpotlight index={8} />

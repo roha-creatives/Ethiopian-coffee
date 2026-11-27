@@ -38,17 +38,17 @@ export const coreValues: Feature[] = [
 // "The Founder" beside Our Story (ethiopiancoffee.net/about).
 export const founder = {
   label: "The Founder",
-  name: "Hanan Tariq",
+  name: "Hanan Tarq",
   role: "Founder & Brand Ambassador",
   paragraphs: [
-    "Ethiopian Coffee is the vision of Hanan Tariq, an award-winning Ethiopian actress, model, and entrepreneur, born and raised in Addis Ababa. She has grown into one of Ethiopia’s most recognizable faces, with an audience of more than a million followers.",
+    "Ethiopian Coffee is the vision of Hanan Tarq, an award-winning Ethiopian actress, model, and entrepreneur, born and raised in Addis Ababa. She has grown into one of Ethiopia’s most recognizable faces, with an audience of more than a million followers.",
     "She is also a serial businesswoman: founder of Addis Way Real Estate, brand ambassador for Samsung and M.A.C Cosmetics, the face of CANAL+’s launch in Ethiopia, and a longtime advocate for girls’ education through Studio Samuel. Her ventures share one thread, taking Ethiopian excellence seriously, and presenting it to the world without compromise.",
     "With Ethiopian Coffee she brings that energy home to the country’s oldest treasure. Every bag that leaves Addis Ababa carries her signature, a personal guarantee that what is inside is authentic, hand-selected, and world-class.",
   ],
   social: { label: "@hanan__tarq", href: "https://www.instagram.com/hanan__tarq/" } satisfies Cta,
   image: images.hananServing,
-  imageAlt: "Hanan Tariq, founder of Ethiopian Coffee, serving a cup of coffee",
-  imageTag: "Hanan Tariq · Founder",
+  imageAlt: "Hanan Tarq, founder of Ethiopian Coffee, serving a cup of coffee",
+  imageTag: "Hanan Tarq · Founder",
 };
 
 // "The Mark" after The Founder (ethiopiancoffee.net/about).

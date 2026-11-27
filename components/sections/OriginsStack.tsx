@@ -85,7 +85,7 @@ function useStackScroll(rootRef: React.RefObject<HTMLElement | null>) {
   }, [rootRef]);
 }
 
-// "(n) Our Origins", adapted from lightshiprv.com's "This is the AE.1" stacking cards.
+// "(n) Our Green Coffees", adapted from lightshiprv.com's "This is the AE.1" stacking cards.
 // Desktop: a full-width wordmark pins near the top of the viewport; the origin cards (the
 // middle two of four columns) pin just below it and slide over one another, each shrinking
 // to 85% and lifting as the next covers it. Side notes in the outer columns scroll past and
@@ -94,6 +94,9 @@ export default function OriginsStack({ index }: { index: number }) {
   const rootRef = useRef<HTMLElement>(null);
   useStackScroll(rootRef);
   const { label, wordmark, heading, aside, cardCta, cta } = originsStack;
+  // Font size (in a 1000-wide viewBox) at which the word is about full width in Raleway
+  // ExtraBold (~0.62em per letter), so textLength only fine-tunes rather than squashes it.
+  const fontSize = Math.round(1000 / (wordmark.length * 0.62));
 
   return (
     <section
@@ -112,16 +115,16 @@ export default function OriginsStack({ index }: { index: number }) {
         >
           <svg
             data-wordmark
-            viewBox="0 0 1000 262"
+            viewBox={`0 0 1000 ${fontSize}`}
             className="block w-full overflow-visible font-heading text-secondary"
             aria-hidden="true"
           >
             <text
               x="0"
-              y="200"
+              y={Math.round(fontSize * 0.76)}
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
-              fontSize="262"
+              fontSize={fontSize}
               fontWeight="800"
               fill="currentColor"
             >

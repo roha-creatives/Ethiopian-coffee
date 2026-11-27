@@ -26,7 +26,7 @@ export const pricingPlans: PricingPlan[] = [
     tagline: "The Export Book",
     features: [
       "Grade 1 standard, Grade 2 on request",
-      "Washed & natural lots from 4 origins",
+      "Washed & natural lots from 3 origins",
       "GrainPro-lined export bags",
       "Cupping samples for qualified buyers",
       "Full farm-to-port documentation",

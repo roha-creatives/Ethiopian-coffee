@@ -78,7 +78,7 @@ html[data-reveal-ready] [data-reveal] {
   visibility: hidden;
 }
 
-/* Scroll-in motion adapted from lightshiprv.com (Our Origins / Our Coffees). Same gate as the
+/* Scroll-in motion adapted from lightshiprv.com (Our Green Coffees / Our Coffees). Same gate as the
    reveals above; RevealObserver sets data-inview on the element (or a [data-anim-parent]
    ancestor) once it enters the viewport.
    - [data-anim-text]: SplitText's characters rise out of a per-word mask, 10ms apart.
