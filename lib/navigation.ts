@@ -2,6 +2,9 @@
 import { projects } from "@/lib/content/projects";
 import { originsStack } from "@/lib/content/sections";
 
+/** Internal tools (the design guidelines) are only linked while running `next dev`. */
+export const IS_DEV = process.env.NODE_ENV === "development";
+
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
@@ -17,11 +20,16 @@ export const mainNav: NavItem[] = [
     href: `/#${originsStack.anchor}`,
     children: projects.map((p) => ({ label: p.title, href: `/origins/${p.slug}` })),
   },
-  {
-    label: "System",
-    href: "/design-guidelines",
-    children: [{ label: "Design Guidelines", href: "/design-guidelines" }],
-  },
+  // Development only: production builds leave the System menu out (and proxy.ts 404s the page).
+  ...(IS_DEV
+    ? [
+        {
+          label: "System",
+          href: "/design-guidelines",
+          children: [{ label: "Design Guidelines", href: "/design-guidelines" }],
+        },
+      ]
+    : []),
 ];
 
 export const footerNav: NavLink[] = [
