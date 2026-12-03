@@ -20,4 +20,4 @@ export const footer = {
   copyright: "© 2026 Ethiopian Coffee. All rights reserved.",
 };
 
-export const headerCta: Cta = { label: "Export Inquiry", href: CONTACT_FORM_HREF };
+export const headerCta: Cta = { label: "Contact Us", href: CONTACT_FORM_HREF };

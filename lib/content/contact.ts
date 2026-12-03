@@ -17,8 +17,8 @@ export const contactIntro = {
     copy: "For faster responses across time zones, reach us directly on WhatsApp. We typically reply within a few hours.",
     cta: { label: "Open WhatsApp", href: "https://wa.me/251981999994" } satisfies Cta,
   },
-  image: images.heroPack,
-  imageAlt: "Ethiopian Coffee flagship 500g pack with fresh roasted beans",
+  image: images.groundedCoffee,
+  imageAlt: "Ethiopian Coffee single-origin bags in white and navy on a steel counter",
 };
 
 /** "Send an Export Inquiry" form. */

@@ -66,7 +66,7 @@ export default function ContactSection() {
           />
         </div>
 
-        {/* Target of every "Request a sample" / "Export Inquiry" button (CONTACT_FORM_HREF). The
+        {/* Target of every "Request a sample" / "Contact Us" button (CONTACT_FORM_HREF). The
             scroll margin lands it about a third of the way down the screen, so the contact
             details and WhatsApp button stay in view above the form. */}
         <div id="inquiry-form" className="scroll-mt-[30vh]">

@@ -9,13 +9,13 @@ export type ProjectDetail = {
   /** Hero subtitle: the one-line description (also the side note beside its card). */
   tagline: string;
   heroImage: StaticImageData;
+  /** Looping footage in place of the hero photo (Sidama). */
+  heroVideo?: { src: string; poster: string };
   /** Hero crop; portrait heroes (Guji) also keep the photo sharp beside the title. */
   heroPosition: "center" | "top" | "upper";
   intro: string;
-  /** The card photo again, beside the intro. */
+  /** The card photo again, beside the intro (shown uncropped). */
   introImage: StaticImageData;
-  /** Crop of the intro photo ("upper" keeps Hanan's face and basket in Sidama's). */
-  introPosition: "center" | "top" | "upper";
   /** Origin profile rows: origin, growing altitude, coffee type, flavour profile. */
   features: Feature[];
 };
@@ -52,8 +52,8 @@ type Origin = {
   /** Card photo, also beside the intro on the origin page. */
   image: StaticImageData;
   heroImage: StaticImageData;
+  heroVideo?: ProjectDetail["heroVideo"];
   heroPosition: ProjectDetail["heroPosition"];
-  introPosition: ProjectDetail["introPosition"];
   /** Approximate growing-area centre and sourcing zone, for the origins map. */
   coords: { lat: number; lon: number };
   zone: ZoneSlug;
@@ -76,8 +76,8 @@ const origins: Origin[] = [
       "In the highlands of southern Ethiopia, smallholder farmers grow the Arabica coffees known as Sidamo. Washed Sidamo often brings delicate citrus notes to the cup, while naturally processed coffees can offer a richer, ripe-berry sweetness.",
     image: images.originSidama,
     heroImage: images.heroSidama,
+    heroVideo: { src: "/videos/sidama-hero.mp4", poster: "/images/brand/sidama-hero-poster.jpg" },
     heroPosition: "center",
-    introPosition: "upper",
     coords: { lat: 6.5, lon: 38.85 }, // Bensa, Sidama
     zone: "sidama",
   },
@@ -97,7 +97,6 @@ const origins: Origin[] = [
     image: images.originYirgacheffe,
     heroImage: images.heroYirgacheffe,
     heroPosition: "center",
-    introPosition: "center",
     coords: { lat: 6.16, lon: 38.21 }, // Yirgacheffe, Gedeo
     zone: "gedeo",
   },
@@ -117,7 +116,6 @@ const origins: Origin[] = [
     image: images.originGuji,
     heroImage: images.originGuji,
     heroPosition: "center",
-    introPosition: "center",
     coords: { lat: 5.65, lon: 38.95 }, // Guji Zone, Oromia
     zone: "guji",
   },
@@ -134,10 +132,10 @@ export const projects: Project[] = origins.map((o) => ({
   detail: {
     tagline: `${o.description}.`,
     heroImage: o.heroImage,
+    heroVideo: o.heroVideo,
     heroPosition: o.heroPosition,
     intro: o.intro,
     introImage: o.image,
-    introPosition: o.introPosition,
     features: [
       { title: "Origin", description: o.origin, icon: MapPin },
       { title: "Growing Altitude", description: `Typically ${o.altitude.replace(" masl", " metres above sea level")}`, icon: Mountain },

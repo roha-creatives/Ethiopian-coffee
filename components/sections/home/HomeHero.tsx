@@ -8,7 +8,7 @@ import { reveal } from "@/lib/reveal";
 // home.json section 1: full-height hero over looping farm footage (the poster stays for
 // reduced motion), with a Background Accent 40% tint and readability gradients. Title, intro
 // and buttons sit bottom-left (660px on desktop). "Roasted Coffee" scrolls to Our Coffees
-// below; "Green Coffee" opens the coffees page. On phones the header hides its Export Inquiry
+// below, "Green Coffee" to Our Green Coffees. On phones the header hides its Contact Us
 // button, so the top padding only clears the logo row.
 export default function HomeHero() {
   return (

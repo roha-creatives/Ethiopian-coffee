@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
 import PricingSection from "@/components/sections/PricingSection";
 import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
-import VideoShowcase from "@/components/sections/VideoShowcase";
 import { pages } from "@/lib/content/pages";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,7 +17,6 @@ export default function PricingPage() {
     <>
       <PageHero title={pages.waysToBuy.title} intro={pages.waysToBuy.intro} image={pages.waysToBuy.image} />
       <PricingSection index={2} />
-      <VideoShowcase index={4} />
       <TestimonialSpotlight index={7} />
     </>
   );

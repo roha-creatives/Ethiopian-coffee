@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { originsStack } from "./sections";
 import { roastedCollection } from "./services";
 import type { Cta } from "./site";
 
@@ -9,7 +10,8 @@ export const homeHero = {
   video: { src: "/videos/farm-hero.mp4", poster: "/images/brand/farm-hero-poster.jpg" },
   /** Scrolls down to Our Coffees (the carousel's section id). */
   primaryCta: { label: "Roasted Coffee", href: `#${roastedCollection.intro.anchor}` } satisfies Cta,
-  secondaryCta: { label: "Green Coffee", href: "/coffees" } satisfies Cta,
+  /** Scrolls down to (3) Our Green Coffees. */
+  secondaryCta: { label: "Green Coffee", href: `#${originsStack.anchor}` } satisfies Cta,
 };
 
 // Icon rows (core values, origin profile, export markets).

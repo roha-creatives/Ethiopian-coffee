@@ -19,7 +19,6 @@ import packShelf from "@/public/images/brand/pack-shelf.jpg";
 import tote from "@/public/images/brand/tote.jpg";
 import hanan from "@/public/images/brand/hanan.jpg";
 import packPair from "@/public/images/brand/pack-pair.webp";
-import fingerprintMark from "@/public/images/brand/fingerprint-mark.png";
 import coffeeCeremony from "@/public/images/brand/coffee-ceremony.webp";
 import exportWarehouse from "@/public/images/brand/export-warehouse.jpg";
 import hananWindow from "@/public/images/brand/hanan-window.webp";
@@ -80,7 +79,6 @@ export const images = {
   tote,
   hanan,
   packPair,
-  fingerprintMark,
   coffeeCeremony,
   exportWarehouse,
   hananWindow,

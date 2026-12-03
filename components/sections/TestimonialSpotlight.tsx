@@ -6,17 +6,14 @@ import { testimonialsIntro } from "@/lib/content/sections";
 import { reveal } from "@/lib/reveal";
 
 // "(n) Testimonials" (home.json, our-service.json, project-detail.json) on Greyscale 10%:
-// label and heading, then an 80vh photo card (24px radius) with her message in a frosted
+// the label, then an 80vh photo card (24px radius) with her message in a frosted
 // panel bottom-left.
 export default function TestimonialSpotlight({ index }: { index: number }) {
   const { quote, name, role } = featuredTestimonial;
   return (
     <section className="section-y bg-ink-10">
       <div className="container-site flex flex-col gap-16">
-        <div className="flex w-full flex-col gap-gutter lg:w-[40%]" {...reveal()}>
-          <SectionLabel index={index} label={testimonialsIntro.label} />
-          <h2>{testimonialsIntro.heading}</h2>
-        </div>
+        <SectionLabel index={index} label={testimonialsIntro.label} reveal />
 
         <div
           {...reveal(200)}

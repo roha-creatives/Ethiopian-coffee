@@ -6,7 +6,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import OriginsMap from "@/components/sections/OriginsMap";
 import OriginsStack from "@/components/sections/OriginsStack";
 import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
-import VideoShowcase from "@/components/sections/VideoShowcase";
+import WorldMap from "@/components/sections/WorldMap";
 import { DEFAULT_DESCRIPTION, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Ethiopian Coffee by Hanan Tarq | Specialty Coffee Exporter, Ethiopia";
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 // After the hero: Our Coffees (carousel) and Our Green Coffees (stacking cards), both adapted
-// from lightshiprv.com, then the origins map, Our Story, the video band, the founder's message
-// and the FAQs. Numbered (3)–(8); the Our Coffees intro carries no number.
+// from lightshiprv.com, then the origins map, the Our Focus world map, Our Story, the founder's
+// message and the FAQs. Numbered (3)–(8); the Our Coffees intro carries no number.
 export default function HomePage() {
   return (
     <>
@@ -40,8 +40,8 @@ export default function HomePage() {
       <CoffeeCarousel />
       <OriginsStack index={3} />
       <OriginsMap index={4} surface="page" />
-      <AboutIntro index={5} cta={false} />
-      <VideoShowcase index={6} />
+      <WorldMap index={5} />
+      <AboutIntro index={6} cta={false} />
       <TestimonialSpotlight index={7} />
       <FaqSection index={8} />
     </>

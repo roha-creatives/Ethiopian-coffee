@@ -51,28 +51,6 @@ export const founder = {
   imageTag: "Hanan Tarq · Founder and CEO",
 };
 
-// "The Mark" after The Founder (ethiopiancoffee.net/about).
-export const brandMark = {
-  label: "The Mark",
-  heading: "A Fingerprint, Not a Logo",
-  paragraphs: [
-    "Our mark is a fingerprint drawn into the curve of a walia ibex, the wild mountain goat found only in Ethiopia, and a nod to Kaldi’s herd, who led us to the first coffee cherries. Personal, singular, and impossible to copy, it stands for how we work: named farms, traceable lots, and a founder’s mark on every bag.",
-    "You will find it foil-stamped in gold on our navy and ice-blue packs, alongside Amharic script honoring the origin, የኢትዮጵያ ቡና, Ethiopian coffee.",
-  ],
-  mark: images.fingerprintMark,
-  markAlt: "Ethiopian Coffee fingerprint mark",
-  social: { label: "Follow @ethiopian_coffee_", href: "https://www.instagram.com/ethiopian_coffee_/" } satisfies Cta,
-  tote: images.tote,
-  toteAlt: "Ethiopian Coffee tote bag, Where Coffee Began",
-  /** "The Signature in Motion": the animated logo (ethiopiancoffee.net/videos/brand-logo.mp4). */
-  video: {
-    src: "/videos/brand-logo.mp4",
-    poster: "/images/brand/brand-logo-poster.jpg",
-    label: "Ethiopian Coffee animated logo",
-    caption: "The Signature in Motion",
-  },
-};
-
 // "How We Work" on the About page: the clip alone, playing in place with its soundtrack behind a
 // mute button (IMG_0692.MOV, stored sideways: rotated to landscape and the sound lowered ~3 dB
 // when encoded to 1080p).

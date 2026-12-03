@@ -1,25 +1,24 @@
 import type { StaticImageData } from "next/image";
 import { images } from "@/lib/images";
+import { roastedCollection } from "./services";
 
 // Per-page hero title, subtitle, banner photo and meta description.
-/** `intro` may be several paragraphs (About). */
-export type PageInfo = { title: string; intro: string | string[]; image: StaticImageData; description: string };
+export type PageInfo = { title: string; intro: string; image: StaticImageData; description: string };
 
 export const pages = {
   about: {
     title: "About Us",
-    intro: [
+    intro:
       "At Ethiopian Coffee by Hanan Tarq, our work begins at the cupping table. We taste for the qualities that give each coffee its sense of place. It might be the citrus sweetness of a Sidamo, the jasmine aroma of a Yirgacheffe or the ripe peach character of a Guji.",
-      "We offer green coffee to roasters who want to develop their own interpretation of an Ethiopian origin. For those who want to taste ours, we roast here in Ethiopia, with the character of each coffee guiding our approach.",
-    ],
     image: images.hananOffering,
     description: "Ethiopian Coffee by Hanan Tarq: green coffee for roasters and coffee roasted in Ethiopia, chosen at the cupping table for its sense of place.",
   },
   coffees: {
-    title: "Our Coffees",
-    intro: "Green for import and roasting, roasted to order in Addis Ababa, or packed under your own label, specialty only.",
+    title: "Roasted Coffee",
+    // Same copy as the Our Coffees intro on the home page.
+    intro: roastedCollection.intro.copy,
     image: images.packPair,
-    description: "Whole bean and ground coffee roasted in Ethiopia, the Five in One box and drip sachets, plus green Sidamo, Yirgacheffe and Guji for roasters.",
+    description: "Whole bean and ground coffee roasted in Ethiopia, the Five in One box of origins and single-serve drip sachets.",
   },
   origins: {
     title: "Our Origins",

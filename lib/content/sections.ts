@@ -13,20 +13,12 @@ export const aboutIntro = {
   imageAlt: "Ethiopian Coffee single-origin bags laid on drying coffee cherries",
 };
 
-export const videoShowcase = {
-  label: "How We Work",
-  heading: "Farm to Your Port",
-  duration: "Source · Select · Certify · Ship",
-  copy: "Partnering with highland farmers, cupping every lot, certifying for export, and delivering to your port with full documentation.",
-  image: images.warehouse,
-};
-
 /** Stacking-cards block (components/sections/OriginsStack.tsx): the pinned title above the
  *  cards, then the side notes either side of the stack. The notes' copy is each origin's
  *  one-line description (projects.ts), in card order: Sidama top left, Yirgacheffe right,
  *  Guji bottom left. */
 export const originsStack = {
-  /** Section id: the menu's "Green Coffees" opens the coffees page here. */
+  /** Section id: the menu's "Green Coffees" and the home hero's button scroll here. */
   anchor: "green-coffees",
   label: "Our Green Coffees",
   /** Eyebrows over the second and third notes (the first, beside Sidama, has none). */
@@ -48,10 +40,9 @@ export const projectsIntro = {
 /** CTA on every dark feature band (Key Features). */
 export const featureBandCta: Cta = { label: "Request a Sample", href: CONTACT_FORM_HREF };
 
-/** Founder band: label and heading over the photo card with her message (no copy or button). */
+/** Founder band: the label over the photo card with her message (no heading, copy or button). */
 export const testimonialsIntro = {
   label: "Founder’s Promise",
-  heading: "Authentic, Hand-Selected, World-Class",
   /** Spotlight card photo: the coffee ceremony, framed 30% down (CoverImage "upper") so her face,
    *  cup and hands stay in the wide card. */
   image: images.coffeeCeremony,
@@ -76,4 +67,11 @@ export const originsMap = {
   heading: "Three Origins, One Highland Belt",
   copy: "Every origin ships as Grade 1 first, with Grade 2 on request, washed or natural, green or roasted at origin.",
   scrollHint: "Scroll to explore",
+};
+
+/** "Our Focus" world map (components/sections/WorldMap.tsx), after dayebensacoffee.com's
+ *  export map, without its country count and continent list. */
+export const worldMap = {
+  label: "Our Focus",
+  heading: "Bringing Ethiopia’s finest to the world.",
 };

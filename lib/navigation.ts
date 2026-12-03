@@ -8,12 +8,12 @@ export type NavItem = NavLink & { children?: NavLink[] };
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Coffees", href: "/coffees" },
+  { label: "Roasted Coffee", href: "/coffees" },
   {
-    // No index page of its own: the label opens Our Green Coffees on the coffees page and the
+    // No index page of its own: the label opens Our Green Coffees on the home page and the
     // origins sit under it.
     label: "Green Coffees",
-    href: `/coffees#${originsStack.anchor}`,
+    href: `/#${originsStack.anchor}`,
     children: projects.map((p) => ({ label: p.title, href: `/origins/${p.slug}` })),
   },
   {
@@ -26,8 +26,8 @@ export const mainNav: NavItem[] = [
 
 export const footerNav: NavLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Our Coffees", href: "/coffees" },
-  { label: "Green Coffees", href: `/coffees#${originsStack.anchor}` },
+  { label: "Roasted Coffee", href: "/coffees" },
+  { label: "Green Coffees", href: `/#${originsStack.anchor}` },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AboutIntro from "@/components/sections/AboutIntro";
-import BrandMark from "@/components/sections/about/BrandMark";
 import ExportMarkets from "@/components/sections/about/ExportMarkets";
 import FounderSection from "@/components/sections/about/FounderSection";
 import HowWeWork from "@/components/sections/about/HowWeWork";
@@ -16,9 +15,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-// about-us.json, with The Founder and The Mark after Our Story and Where We Ship in place of
-// Why Choose Us. Backgrounds alternate page / Greyscale 10% down to the How We Work clip,
-// which plays in place with no titles (so it carries no number).
+// about-us.json, with The Founder after Our Story, then the How We Work clip (playing in place
+// with no titles, so it carries no number) ahead of Who We Are, and Where We Ship in place of
+// Why Choose Us.
 export default function AboutPage() {
   return (
     <>
@@ -29,10 +28,9 @@ export default function AboutPage() {
         cta={false}
       />
       <FounderSection index={3} />
-      <BrandMark index={4} />
-      <MissionValues index={5} />
       <HowWeWork />
-      <ExportMarkets index={6} />
+      <MissionValues index={4} />
+      <ExportMarkets index={5} />
     </>
   );
 }
