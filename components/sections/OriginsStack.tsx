@@ -156,23 +156,24 @@ export default function OriginsStack({ index }: { index: number }) {
             ))}
           </ul>
 
-          {/* Side notes: top of the left column, middle of the right; they fade as they rise. */}
-          <div className="col-span-full flex max-lg:order-first lg:col-[1/2] lg:row-start-1 lg:items-start lg:pt-24">
+          {/* Side notes: top of the left column, middle of the right; they fade as they rise.
+              Phones skip the descriptions (the right note keeps just its button). */}
+          <div className="col-span-full flex max-md:hidden max-lg:order-first lg:col-[1/2] lg:row-start-1 lg:items-start lg:pt-24">
             <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
               <p className="font-heading text-h5 text-secondary/50">{sidama.description}.</p>
             </div>
           </div>
           <div className="col-span-full flex lg:col-[4/-1] lg:row-start-1 lg:items-center lg:justify-end lg:pt-24">
             <div data-note="0.5" className="flex flex-col items-start gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
-              <p className="font-body text-subtitle text-secondary">{aside.eyebrow}</p>
-              <p className="font-heading text-h5 text-secondary/50">{yirgacheffe.description}.</p>
+              <p className="font-body text-subtitle text-secondary max-md:hidden">{aside.eyebrow}</p>
+              <p className="font-heading text-h5 text-secondary/50 max-md:hidden">{yirgacheffe.description}.</p>
               <Button href={cta.href} variant="muted" arrow>
                 {cta.label}
               </Button>
             </div>
           </div>
           {/* Third note, bottom of the left column: it passes beside Guji, the third card. */}
-          <div className="col-span-full flex lg:col-[1/2] lg:row-start-1 lg:items-end lg:pb-24">
+          <div className="col-span-full flex max-md:hidden lg:col-[1/2] lg:row-start-1 lg:items-end lg:pb-24">
             <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
               <p className="font-body text-subtitle text-secondary">{guji.eyebrow}</p>
               <p className="font-heading text-h5 text-secondary/50">{gujiOrigin.description}.</p>
