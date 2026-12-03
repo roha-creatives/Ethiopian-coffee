@@ -32,13 +32,10 @@ export const mainNav: NavItem[] = [
     : []),
 ];
 
-export const footerNav: NavLink[] = [
-  { label: "About Us", href: "/about" },
-  { label: "Roasted Coffee", href: "/coffees" },
-  { label: "Green Coffees", href: `/#${originsStack.anchor}` },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-];
+/** The footer repeats the top menu's own links (no sub-items, no development-only System). */
+export const footerNav: NavLink[] = mainNav
+  .filter((item) => item.href !== "/design-guidelines")
+  .map(({ label, href }) => ({ label, href }));
 
 export const contact = {
   phone: "+251 981 999 996",
