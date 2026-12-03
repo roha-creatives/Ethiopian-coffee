@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { isActive, mainNav, type NavItem } from "@/lib/navigation";
 import Logo from "@/components/shared/Logo";
+import Button from "@/components/ui/Button";
+import { headerCta } from "@/lib/content/site";
 import { reveal } from "@/lib/reveal";
 
 // Reads the pathname for active-link styling. Rendered inside <Suspense> because
@@ -194,6 +196,14 @@ function MobileNav({ pathname }: { pathname: string | null }) {
             })}
           </ul>
         </nav>
+
+        {/* The menu has no Contact item; phones hide the header's Contact Us button over the
+            home hero, so it sits here too. */}
+        <span onClick={close} className="mt-8 self-start">
+          <Button href={headerCta.href} arrow>
+            {headerCta.label}
+          </Button>
+        </span>
       </div>
     </div>
   );

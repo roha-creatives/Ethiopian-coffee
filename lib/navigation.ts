@@ -5,6 +5,7 @@ import { originsStack } from "@/lib/content/sections";
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
+/** No "Contact" item: the header's Contact Us button already leads there. */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -21,7 +22,6 @@ export const mainNav: NavItem[] = [
     href: "/design-guidelines",
     children: [{ label: "Design Guidelines", href: "/design-guidelines" }],
   },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: NavLink[] = [
