@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ethiopianc
 export const SITE_NAME = "Ethiopian Coffee by Hanan Tarq";
 
 export const DEFAULT_DESCRIPTION =
-  "Grade 1 specialty Arabica from Sidama, Yirgacheffe and Guji: green for import, roasted at origin in Addis Ababa, or private label. Founded by Hanan Tarq.";
+  "Ethiopian Arabica from Sidama, Yirgacheffe and Guji: green coffee for roasters, and coffee roasted here in Ethiopia. Founded by Hanan Tarq.";
 
 /** The site-wide share card (app/opengraph-image.jpg, rendered from scripts/share-card.html). */
 const DEFAULT_SHARE_IMAGE = {

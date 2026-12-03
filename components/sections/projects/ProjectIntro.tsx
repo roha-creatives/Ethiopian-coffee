@@ -13,11 +13,12 @@ export default function ProjectIntro({ project }: { project: ProjectWithDetail }
         <CoverImage
           src={project.detail.introImage}
           sizes="(min-width: 1025px) 50vw, 100vw"
+          position={project.detail.introPosition}
           className="h-[350px] w-full rounded-[30px] md:h-[400px] lg:h-auto lg:w-1/2"
         />
         <IntroColumn
           index={2}
-          label={project.summary}
+          label={project.origin}
           heading={project.title}
           copy={project.detail.intro}
           cta={{ label: "Request a Sample", href: CONTACT_FORM_HREF }}

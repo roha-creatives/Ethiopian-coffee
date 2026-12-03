@@ -14,7 +14,7 @@ export default function FounderSection({ index }: { index: number }) {
         <div className="flex w-full flex-col gap-12 lg:w-[60%]">
           <div className="flex flex-col gap-2.5">
             <h2 {...reveal(200)}>{founder.name}</h2>
-            <p className="font-body text-subtitle text-secondary capitalize" {...reveal(300)}>
+            <p className="font-body text-subtitle text-secondary" {...reveal(300)}>
               {founder.role}
             </p>
           </div>

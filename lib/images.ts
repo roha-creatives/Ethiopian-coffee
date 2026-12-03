@@ -26,17 +26,41 @@ import hananWindow from "@/public/images/brand/hanan-window.webp";
 import hananServing from "@/public/images/brand/hanan-serving.webp";
 import hananOffering from "@/public/images/brand/hanan-offering.webp";
 import singleOriginWholeBean from "@/public/images/brand/single-origin-whole-bean.webp";
-import singleOriginGround from "@/public/images/brand/single-origin-ground.webp";
+import groundedCoffee from "@/public/images/brand/grounded-coffee.jpg";
 import privateLabel from "@/public/images/brand/private-label.webp";
 import fiveInOne from "@/public/images/brand/five-in-one.png";
+import dripSachets from "@/public/images/brand/drip-sachets.jpg";
+import originSidama from "@/public/images/brand/origin-sidama.jpg";
+import originYirgacheffe from "@/public/images/brand/origin-yirgacheffe.jpg";
+import originGuji from "@/public/images/brand/origin-guji.jpg";
+import heroSidama from "@/public/images/brand/hero-sidama.jpg";
+import heroYirgacheffe from "@/public/images/brand/hero-yirgacheffe.jpg";
+import ourStory from "@/public/images/brand/our-story.jpg";
+import aboutOurStory from "@/public/images/brand/about-our-story.jpg";
 
 export const images = {
   /** Our Coffees tiles (navy bags trio, white bags quartet, bag and cups at the espresso bar). */
   singleOriginWholeBean,
-  singleOriginGround,
+  /** Grounded Coffee: white and navy 250g / 500g bags on a steel counter. */
+  groundedCoffee,
   privateLabel,
   /** Five in One box: Buna sleeve with Guji, Yirgacheffe, Kafa and Sidama drip sachets. */
   fiveInOne,
+  /** Coffee Drip box of single-serve sachets on navy. */
+  dripSachets,
+  /** Our Green Coffees cards and origin page intro photos (Sidama: Hanan with a basket of
+   *  cherries; Yirgacheffe: cherries in open hands; Guji: hand-sorting on raised beds, also
+   *  the Guji page hero). */
+  originSidama,
+  originYirgacheffe,
+  originGuji,
+  /** Origin page heroes: aerial views of the drying-bed stations. */
+  heroSidama,
+  heroYirgacheffe,
+  /** Our Story: single-origin bags laid on drying cherries. */
+  ourStory,
+  /** About page Our Story: three close-ups of cherries and green beans in the hand. */
+  aboutOurStory,
   cherryBasket,
   cherryBranch,
   picking,

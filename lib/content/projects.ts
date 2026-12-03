@@ -1,23 +1,34 @@
 import type { StaticImageData } from "next/image";
-import { Coffee, Droplets, Mountain, Sparkles } from "lucide-react";
+import { Coffee, MapPin, Mountain, Sparkles } from "lucide-react";
 import type { ZoneSlug } from "@/lib/content/ethiopia-map";
 import { images } from "@/lib/images";
 import { CONTACT_FORM_HREF } from "./site";
 import type { Feature } from "./home";
 
 export type ProjectDetail = {
-  /** Hero subtitle: flavour notes, grade, process and altitude. */
+  /** Hero subtitle: the one-line description (also the side note beside its card). */
   tagline: string;
+  heroImage: StaticImageData;
+  /** Hero crop; portrait heroes (Guji) also keep the photo sharp beside the title. */
+  heroPosition: "center" | "top" | "upper";
   intro: string;
+  /** The card photo again, beside the intro. */
   introImage: StaticImageData;
+  /** Crop of the intro photo ("upper" keeps Hanan's face and basket in Sidama's). */
+  introPosition: "center" | "top" | "upper";
+  /** Origin profile rows: origin, growing altitude, coffee type, flavour profile. */
   features: Feature[];
 };
 
 export type Project = {
   slug: string;
   title: string;
-  /** Region line shown under the title. */
+  /** Region line shown under the title on the cards. */
   summary: string;
+  /** One-line description, shown in the side notes beside the Our Green Coffees cards. */
+  description: string;
+  /** Origin line ("Sidamo, southern Ethiopia"), the label over the origin page intro. */
+  origin: string;
   /** Spec lines shown on the card. */
   meta: string[];
   image: StaticImageData;
@@ -27,35 +38,46 @@ export type Project = {
 type Origin = {
   slug: string;
   title: string;
+  /** Region line on the cards and map pins. */
   region: string;
+  origin: string;
+  /** One-line description (side notes, origin page hero). */
+  description: string;
   grade: string;
   process: string;
   altitude: string;
+  coffeeType: string;
   notes: string;
-  bestFor: string;
   intro: string;
+  /** Card photo, also beside the intro on the origin page. */
   image: StaticImageData;
-  introImage: StaticImageData;
+  heroImage: StaticImageData;
+  heroPosition: ProjectDetail["heroPosition"];
+  introPosition: ProjectDetail["introPosition"];
   /** Approximate growing-area centre and sourcing zone, for the origins map. */
   coords: { lat: number; lon: number };
   zone: ZoneSlug;
 };
 
-// The three origins (ethiopiancoffee.net/products).
+// The three origins (ethiopiancoffee.net/products), with the client's December 2026 copy.
 const origins: Origin[] = [
   {
-    slug: "sidama-bombe",
-    title: "Sidama Bombe",
+    slug: "sidama",
+    title: "Sidama",
     region: "Bombe, Bensa, Sidama",
+    origin: "Sidamo, southern Ethiopia",
+    description: "Floral highland Arabica with bright citrus and fruit sweetness",
     grade: "Grade 1",
     process: "Washed & Natural",
-    altitude: "2,050 – 2,300 masl",
-    notes: "White florals, peach, honey, bergamot",
-    bestFor: "Competition lots, specialty filter, premium espresso",
+    altitude: "1,500–2,200 masl",
+    coffeeType: "Ethiopian Arabica",
+    notes: "Floral aroma, bright citrus and fruit sweetness",
     intro:
-      "From the famed Bombe highlands of Bensa, among the highest coffee gardens on earth. Late-ripening cherry, slow-dried in thin layers, yielding micro-lots of remarkable clarity and sweetness. The headline of our export book.",
-    image: images.cherryBasket,
-    introImage: images.dryingBeds,
+      "In the highlands of southern Ethiopia, smallholder farmers grow the Arabica coffees known as Sidamo. Washed Sidamo often brings delicate citrus notes to the cup, while naturally processed coffees can offer a richer, ripe-berry sweetness.",
+    image: images.originSidama,
+    heroImage: images.heroSidama,
+    heroPosition: "center",
+    introPosition: "upper",
     coords: { lat: 6.5, lon: 38.85 }, // Bensa, Sidama
     zone: "sidama",
   },
@@ -63,15 +85,19 @@ const origins: Origin[] = [
     slug: "yirgacheffe",
     title: "Yirgacheffe",
     region: "Gedeo Zone, Yirgacheffe",
+    origin: "Yirgacheffe, Gedeo Zone, southern Ethiopia",
+    description: "A delicate, aromatic Ethiopian coffee known for jasmine and bergamot notes",
     grade: "Grade 1 & 2",
     process: "Washed",
-    altitude: "1,800 – 2,200 masl",
-    notes: "Jasmine, lemon zest, bergamot, black tea",
-    bestFor: "Pour-over, filter, specialty espresso",
+    altitude: "1,750–2,200 masl",
+    coffeeType: "Ethiopian Arabica",
+    notes: "Jasmine, bergamot and lemon, with ripe berries in naturals",
     intro:
-      "The coffee that made Ethiopia famous among roasters. Grown in the lush Gedeo highlands and washed to crystalline cleanliness, delicate florals, bright citrus, and a silky, tea-like finish.",
-    image: images.picking,
-    introImage: images.handSorting,
+      "In the Gedeo highlands, farmers grow Arabica renowned for its delicate floral character. A washed Yirgacheffe can open with the scent of jasmine and carry a bright note of bergamot through a light, tea-like cup. Naturals often reveal strawberry or blueberry notes.",
+    image: images.originYirgacheffe,
+    heroImage: images.heroYirgacheffe,
+    heroPosition: "center",
+    introPosition: "center",
     coords: { lat: 6.16, lon: 38.21 }, // Yirgacheffe, Gedeo
     zone: "gedeo",
   },
@@ -79,15 +105,19 @@ const origins: Origin[] = [
     slug: "guji",
     title: "Guji",
     region: "Guji Zone, Oromia",
+    origin: "Guji highlands, Oromia, southern Ethiopia",
+    description: "Fruit-forward highland Arabica with notes ranging from ripe peach to berries",
     grade: "Grade 1 & 2",
     process: "Natural & Washed",
-    altitude: "1,900 – 2,350 masl",
-    notes: "Blueberry, stone fruit, dark florals, cocoa",
-    bestFor: "Single-origin espresso, filter, cold brew",
+    altitude: "1,800–2,300 masl",
+    coffeeType: "Ethiopian Arabica",
+    notes: "Peach and bright citrus, with berry or tropical notes in naturals",
     intro:
-      "High-altitude lots from virgin soils south of Sidama. Naturals burst with berry and ripe stone fruit; washed lots are structured and floral. Guji has become the darling of modern specialty roasters.",
-    image: images.cherryBranch,
-    introImage: images.dryingStation,
+      "In the Guji highlands, farmers in Uraga, Hambela and Shakiso grow Arabica with floral aromas and fruit sweetness. A washed Guji can bring peach and citrus to the cup, while a naturally processed Guji can offer deeper notes of berries and tropical fruit.",
+    image: images.originGuji,
+    heroImage: images.originGuji,
+    heroPosition: "center",
+    introPosition: "center",
     coords: { lat: 5.65, lon: 38.95 }, // Guji Zone, Oromia
     zone: "guji",
   },
@@ -97,17 +127,22 @@ export const projects: Project[] = origins.map((o) => ({
   slug: o.slug,
   title: o.title,
   summary: o.region,
+  description: o.description,
+  origin: o.origin,
   meta: [`Grade : ${o.grade}`, `Process : ${o.process}`, `Altitude : ${o.altitude}`],
   image: o.image,
   detail: {
-    tagline: `${o.notes}. ${o.grade}, ${o.process.toLowerCase()}, grown at ${o.altitude}.`,
+    tagline: `${o.description}.`,
+    heroImage: o.heroImage,
+    heroPosition: o.heroPosition,
     intro: o.intro,
-    introImage: o.introImage,
+    introImage: o.image,
+    introPosition: o.introPosition,
     features: [
-      { title: "Process", description: o.process, icon: Droplets },
-      { title: "Altitude", description: o.altitude, icon: Mountain },
-      { title: "Flavour Notes", description: o.notes, icon: Sparkles },
-      { title: "Best For", description: o.bestFor, icon: Coffee },
+      { title: "Origin", description: o.origin, icon: MapPin },
+      { title: "Growing Altitude", description: `Typically ${o.altitude.replace(" masl", " metres above sea level")}`, icon: Mountain },
+      { title: "Coffee Type", description: o.coffeeType, icon: Coffee },
+      { title: "Flavour Profile", description: o.notes, icon: Sparkles },
     ],
   },
 }));

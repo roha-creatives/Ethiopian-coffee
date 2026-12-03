@@ -6,12 +6,11 @@ import { CONTACT_FORM_HREF, type Cta } from "./site";
 
 export const aboutIntro = {
   label: "Our Story",
-  heading: "Signed at the source, from the birthplace of coffee to the world.",
-  copy: "Ethiopia is where coffee was born. We source Grade 1 specialty lots directly from the highlands of Sidama, Bombe, Yirgacheffe, and Guji, hand-selected, cupped to international standards, and exported green or freshly roasted.",
-  highlights: ["Grade 1 Specialty Arabica", "Hand-Selected & Cupped at Origin", "Farm-to-Port Documentation"],
+  heading: "Sourced from the highlands of Ethiopia.",
+  highlights: ["Hand-Selected & Cupped at Origin", "Farm-to-Port Documentation"],
   cta: { label: "Meet the Brand", href: "/about" } satisfies Cta,
-  image: images.cherryBasket,
-  imageAlt: "Basket of freshly picked red coffee cherries in the Ethiopian highlands",
+  image: images.ourStory,
+  imageAlt: "Ethiopian Coffee single-origin bags laid on drying coffee cherries",
 };
 
 export const videoShowcase = {
@@ -23,47 +22,36 @@ export const videoShowcase = {
 };
 
 /** Stacking-cards block (components/sections/OriginsStack.tsx): the pinned title above the
- *  cards, then the side notes either side of the stack. */
+ *  cards, then the side notes either side of the stack. The notes' copy is each origin's
+ *  one-line description (projects.ts), in card order: Sidama top left, Yirgacheffe right,
+ *  Guji bottom left. */
 export const originsStack = {
+  /** Section id: the menu's "Green Coffees" opens the coffees page here. */
+  anchor: "green-coffees",
   label: "Our Green Coffees",
-  heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
-  aside: {
-    eyebrow: "Specialty Only.",
-    copy: "Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
-  },
-  /** Side note that scrolls past beside the third card (Guji). */
-  guji: {
-    eyebrow: "Guji Highlands.",
-    copy: "Virgin soils up to 2,350 masl: naturals bursting with blueberry and stone fruit, washed lots structured and floral.",
-  },
+  /** Eyebrows over the second and third notes (the first, beside Sidama, has none). */
+  aside: { eyebrow: "Specialty Only." },
+  guji: { eyebrow: "Guji Highlands." },
   cardCta: "Explore the Coffee",
-  cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
+  cta: { label: "Request a Quote", href: CONTACT_FORM_HREF } satisfies Cta,
 };
 
 export const projectsIntro = {
   label: "Our Origins",
   heading: "Grade 1 Lots from Ethiopia’s Finest Highlands",
   copy: "Specialty only. Every lot is cupped, certified, and shipped with full farm-to-port documentation.",
-  cta: { label: "Full Catalogue", href: "/origins" } satisfies Cta,
+  cta: { label: "Request a Quote", href: CONTACT_FORM_HREF } satisfies Cta,
   image: images.picking,
   imageAlt: "Hands picking ripe coffee cherries",
 };
 
-export const whyChooseUs = {
-  label: "Why Source From Us",
-  heading: "Why Ethiopian Coffee",
-  image: images.exportWarehouse,
-  imageAlt: "Green coffee sacks stacked in our export warehouse",
-};
-
-/** CTA on every dark feature band (Why Choose Us, Key Features). */
+/** CTA on every dark feature band (Key Features). */
 export const featureBandCta: Cta = { label: "Request a Sample", href: CONTACT_FORM_HREF };
 
+/** Founder band: label and heading over the photo card with her message (no copy or button). */
 export const testimonialsIntro = {
   label: "Founder’s Promise",
   heading: "Authentic, Hand-Selected, World-Class",
-  copy: "Ethiopian Coffee is the vision of Hanan Tarq, taking Ethiopian excellence seriously and presenting it to the world without compromise.",
-  cta: { label: "Her Full Story", href: "/about" } satisfies Cta,
   /** Spotlight card photo: the coffee ceremony, framed 30% down (CoverImage "upper") so her face,
    *  cup and hands stay in the wide card. */
   image: images.coffeeCeremony,
@@ -71,7 +59,7 @@ export const testimonialsIntro = {
 
 export const faqIntro = {
   label: "Have Questions?",
-  heading: "Everything Importers Ask Us First.",
+  heading: "Frequently Asked Questions",
   cta: { label: "Get in Touch", href: CONTACT_FORM_HREF } satisfies Cta,
   image: images.parchment,
   imageAlt: "Sun-dried parchment coffee ready for milling and export",
@@ -80,12 +68,6 @@ export const faqIntro = {
 export const pricingIntro = {
   label: "Ways to Buy",
   heading: "Green, Roasted, or Your Own Label",
-};
-
-/** Shown under the photo/mission columns on About and origin detail pages. */
-export const vision = {
-  label: "Our Promise",
-  copy: "Named farms, traceable lots, and a founder’s mark on every bag, authentic, hand-selected, and world-class.",
 };
 
 /** Interactive origins map (components/sections/OriginsMap.tsx). */

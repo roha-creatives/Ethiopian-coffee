@@ -7,7 +7,6 @@ import OriginsMap from "@/components/sections/OriginsMap";
 import OriginsStack from "@/components/sections/OriginsStack";
 import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import VideoShowcase from "@/components/sections/VideoShowcase";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import { DEFAULT_DESCRIPTION, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Ethiopian Coffee by Hanan Tarq | Specialty Coffee Exporter, Ethiopia";
@@ -17,7 +16,7 @@ const home = pageMetadata({ title: HOME_TITLE, description: DEFAULT_DESCRIPTION,
 // search title.
 const SHARE_TITLE = "From the Birthplace of Coffee · Ethiopian Coffee by Hanan Tarq";
 const SHARE_DESCRIPTION =
-  "Grade 1 Sidama, Yirgacheffe and Guji, green for import, roasted at origin in Addis Ababa, or under your own label. Founded by Hanan Tarq.";
+  "Sidama, Yirgacheffe and Guji: green coffee for roasters, and coffee roasted here in Ethiopia. Founded by Hanan Tarq.";
 
 export const metadata: Metadata = {
   ...home,
@@ -27,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 // After the hero: Our Coffees (carousel) and Our Green Coffees (stacking cards), both adapted
-// from lightshiprv.com, then the origins map, Our Story and the video band. Numbered (3)–(9);
-// the Our Coffees intro carries no number.
+// from lightshiprv.com, then the origins map, Our Story, the video band, the founder's message
+// and the FAQs. Numbered (3)–(8); the Our Coffees intro carries no number.
 export default function HomePage() {
   return (
     <>
@@ -43,9 +42,8 @@ export default function HomePage() {
       <OriginsMap index={4} surface="page" />
       <AboutIntro index={5} cta={false} />
       <VideoShowcase index={6} />
-      <WhyChooseUs index={7} />
-      <TestimonialSpotlight index={8} />
-      <FaqSection index={9} />
+      <TestimonialSpotlight index={7} />
+      <FaqSection index={8} />
     </>
   );
 }

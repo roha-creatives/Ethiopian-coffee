@@ -1,18 +1,22 @@
 import { Quote } from "lucide-react";
 import SplitCoverImage from "@/components/ui/SplitCoverImage";
-import SplitHeader from "@/components/ui/SplitHeader";
+import SectionLabel from "@/components/ui/SectionLabel";
 import { featuredTestimonial } from "@/lib/content/home";
 import { testimonialsIntro } from "@/lib/content/sections";
 import { reveal } from "@/lib/reveal";
 
 // "(n) Testimonials" (home.json, our-service.json, project-detail.json) on Greyscale 10%:
-// intro row, then an 80vh photo card (24px radius) with a frosted quote panel bottom-left.
+// label and heading, then an 80vh photo card (24px radius) with her message in a frosted
+// panel bottom-left.
 export default function TestimonialSpotlight({ index }: { index: number }) {
   const { quote, name, role } = featuredTestimonial;
   return (
     <section className="section-y bg-ink-10">
       <div className="container-site flex flex-col gap-16">
-        <SplitHeader index={index} {...testimonialsIntro} asideWidth="lg:w-[30%]" revealMode="columns" />
+        <div className="flex w-full flex-col gap-gutter lg:w-[40%]" {...reveal()}>
+          <SectionLabel index={index} label={testimonialsIntro.label} />
+          <h2>{testimonialsIntro.heading}</h2>
+        </div>
 
         <div
           {...reveal(200)}
@@ -28,7 +32,7 @@ export default function TestimonialSpotlight({ index }: { index: number }) {
             <blockquote className="text-big-text text-background">{quote}</blockquote>
             <figcaption>
               <div className="font-heading text-h5 text-ink-10">{name}</div>
-              <div className="font-body text-subtitle text-accent capitalize">{role}</div>
+              <div className="font-body text-subtitle text-accent">{role}</div>
             </figcaption>
           </figure>
         </div>

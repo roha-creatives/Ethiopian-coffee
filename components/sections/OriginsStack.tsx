@@ -100,13 +100,15 @@ function useStackScroll(rootRef: React.RefObject<HTMLElement | null>) {
 export default function OriginsStack({ index }: { index: number }) {
   const rootRef = useRef<HTMLElement>(null);
   useStackScroll(rootRef);
-  const { label, heading, aside, guji, cardCta, cta } = originsStack;
+  const { anchor, label, aside, guji, cardCta, cta } = originsStack;
+  const [sidama, yirgacheffe, gujiOrigin] = projects;
 
   return (
     <section
       ref={rootRef}
+      id={anchor}
       aria-labelledby="origins-stack-heading"
-      className="my-[72px] flex flex-col [--padding-offset:0px] lg:my-28"
+      className="my-[72px] flex scroll-mt-8 flex-col [--padding-offset:0px] lg:my-28"
     >
       <div className="relative flex flex-col">
         {/* Large centred title (after the AE.1 wordmark, scaled down), pinned above the stack
@@ -157,13 +159,13 @@ export default function OriginsStack({ index }: { index: number }) {
           {/* Side notes: top of the left column, middle of the right; they fade as they rise. */}
           <div className="col-span-full flex max-lg:order-first lg:col-[1/2] lg:row-start-1 lg:items-start lg:pt-24">
             <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
-              <p className="font-heading text-h5 text-secondary/50">{heading}</p>
+              <p className="font-heading text-h5 text-secondary/50">{sidama.description}.</p>
             </div>
           </div>
           <div className="col-span-full flex lg:col-[4/-1] lg:row-start-1 lg:items-center lg:justify-end lg:pt-24">
             <div data-note="0.5" className="flex flex-col items-start gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
               <p className="font-body text-subtitle text-secondary">{aside.eyebrow}</p>
-              <p className="font-heading text-h5 text-secondary/50">{aside.copy}</p>
+              <p className="font-heading text-h5 text-secondary/50">{yirgacheffe.description}.</p>
               <Button href={cta.href} variant="muted" arrow>
                 {cta.label}
               </Button>
@@ -173,7 +175,7 @@ export default function OriginsStack({ index }: { index: number }) {
           <div className="col-span-full flex lg:col-[1/2] lg:row-start-1 lg:items-end lg:pb-24">
             <div data-note="0.4" className="flex flex-col gap-gutter [--progress:0] lg:max-w-60 lg:opacity-[calc(1_-_var(--progress))]">
               <p className="font-body text-subtitle text-secondary">{guji.eyebrow}</p>
-              <p className="font-heading text-h5 text-secondary/50">{guji.copy}</p>
+              <p className="font-heading text-h5 text-secondary/50">{gujiOrigin.description}.</p>
             </div>
           </div>
         </div>
