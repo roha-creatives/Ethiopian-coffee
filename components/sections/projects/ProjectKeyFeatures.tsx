@@ -1,6 +1,5 @@
 import CoverImage from "@/components/ui/CoverImage";
 import FeatureList from "@/components/ui/FeatureList";
-import VisionStatement from "@/components/ui/VisionStatement";
 import type { ProjectWithDetail } from "@/lib/content/projects";
 import { mission } from "@/lib/content/about";
 import { reveal } from "@/lib/reveal";
@@ -18,13 +17,12 @@ export default function ProjectKeyFeatures({ project }: { project: ProjectWithDe
             src={mission.image}
             alt={mission.imageAlt}
             sizes="(min-width: 1025px) 40vw, 100vw"
-            className="mt-12 h-[200px] rounded-2xl"
+            className="mt-12 h-[200px] rounded-2xl lg:h-auto lg:min-h-[200px] lg:flex-1"
           />
-          <VisionStatement />
         </div>
 
         <div className="lg:shrink lg:basis-full">
-          <FeatureList items={project.detail.features} tone="light" href="/origins" copyWidth="wide" />
+          <FeatureList items={project.detail.features} tone="light" copyWidth="wide" />
         </div>
       </div>
     </section>

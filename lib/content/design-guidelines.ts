@@ -40,6 +40,7 @@ export const palette: PaletteGroup[] = [
       { name: "Background", token: "background", hex: base.background },
       { name: "Background Accent", token: "background-accent", hex: base.backgroundAccent },
       { name: "Border", token: "border", hex: base.border },
+      { name: "Gold", token: "gold", hex: base.gold },
     ],
   },
 ];

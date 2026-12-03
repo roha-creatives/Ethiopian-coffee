@@ -52,6 +52,9 @@ export const base = {
   /** Hairlines, muted button fill: a cool step darker than ice so it reads on both the
    *  cream page and ink-10 sections without a warm/cool clash. */
   border: "#D5DCE4", // derived
+  /** Foil gold from the packaging: export routes on the Our Focus map. Reads on both the ice
+   *  sea and the navy land. */
+  gold: "#C9A04E", // derived from the pack foil
 };
 
 /** Status colours (the Tailwind defaults used on ethiopiancoffee.net; warning kept). */

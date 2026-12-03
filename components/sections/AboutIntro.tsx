@@ -9,7 +9,7 @@ import { aboutIntro } from "@/lib/content/sections";
 import { reveal } from "@/lib/reveal";
 
 // About block (home.json, about-us.json): label + tall image (30%) beside heading,
-// copy, highlights and counters (60%). `image` swaps the photo and `cta={false}` drops the
+// highlights and counters (60%). `image` swaps the photo and `cta={false}` drops the
 // button, for one page only.
 export default function AboutIntro({
   index = 2,
@@ -39,12 +39,7 @@ export default function AboutIntro({
         <div className="flex w-full flex-col gap-12 lg:w-[60%]">
           <h2 {...reveal(200)}>{aboutIntro.heading}</h2>
 
-          <div className="flex flex-col-reverse items-start justify-between gap-12 md:flex-row">
-            <p className="text-body indent-lead text-text md:w-1/2" {...reveal(100)}>
-              {aboutIntro.copy}
-            </p>
-            <IconList items={aboutIntro.highlights} variant="highlight" className="max-md:w-full" reveal={{ delay: 200 }} />
-          </div>
+          <IconList items={aboutIntro.highlights} variant="highlight" className="max-md:w-full" reveal={{ delay: 200 }} />
 
           {cta && (
             <Button href={aboutIntro.cta.href} variant="muted" arrow className="self-start" reveal>

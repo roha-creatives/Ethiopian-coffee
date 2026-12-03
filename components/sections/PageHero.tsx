@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import CoverImage from "@/components/ui/CoverImage";
 import SplitCoverImage from "@/components/ui/SplitCoverImage";
 import HeroOverlay from "@/components/ui/HeroOverlay";
+import LoopVideo from "@/components/ui/LoopVideo";
 import { reveal } from "@/lib/reveal";
 
 const variants = {
@@ -24,6 +25,8 @@ type PageHeroProps = {
   imagePosition?: "top" | "center" | "upper";
   /** Portrait photos: keep the subject clear of the title on desktop (see SplitCoverImage). */
   splitImage?: boolean;
+  /** Looping footage in place of the photo, at the same size (its poster shows with reduced motion). */
+  video?: { src: string; poster: string };
 };
 
 // Inner-page banner: photo with a Background Accent tint and readability gradients, page title (H1) +
@@ -35,11 +38,14 @@ export default function PageHero({
   variant = "page",
   imagePosition = "top",
   splitImage = false,
+  video,
 }: PageHeroProps) {
   const v = variants[variant];
   return (
     <section className={`relative isolate flex pt-[180px] pb-12 lg:pt-[124px] ${v.height}`}>
-      {splitImage ? (
+      {video ? (
+        <LoopVideo src={video.src} poster={video.poster} layout="background" preload="auto" />
+      ) : splitImage ? (
         <SplitCoverImage src={image} sizes="100vw" width={55} position={imagePosition} preload />
       ) : (
         <CoverImage src={image} sizes="100vw" layout="background" position={imagePosition} preload />

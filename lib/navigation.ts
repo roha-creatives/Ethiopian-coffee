@@ -1,34 +1,33 @@
 // Site navigation. Labels follow ethiopiancoffee.net; routes keep the template's paths.
+import { projects } from "@/lib/content/projects";
+import { originsStack } from "@/lib/content/sections";
 
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
+/** No "Contact" item: the header's Contact Us button already leads there. */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Coffees", href: "/coffees" },
+  { label: "Roasted Coffee", href: "/coffees" },
   {
-    label: "Origins",
-    href: "/origins",
-    children: [
-      { label: "Our Origins", href: "/origins" },
-      { label: "Sidama Bombe", href: "/origins/sidama-bombe" },
-      { label: "Yirgacheffe", href: "/origins/yirgacheffe" },
-      { label: "Guji", href: "/origins/guji" },
-    ],
+    // No index page of its own: the label opens Our Green Coffees on the home page and the
+    // origins sit under it.
+    label: "Green Coffees",
+    href: `/#${originsStack.anchor}`,
+    children: projects.map((p) => ({ label: p.title, href: `/origins/${p.slug}` })),
   },
   {
     label: "System",
     href: "/design-guidelines",
     children: [{ label: "Design Guidelines", href: "/design-guidelines" }],
   },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: NavLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Our Coffees", href: "/coffees" },
-  { label: "Origins", href: "/origins" },
+  { label: "Roasted Coffee", href: "/coffees" },
+  { label: "Green Coffees", href: `/#${originsStack.anchor}` },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];

@@ -10,7 +10,7 @@ export const brandName = "Ethiopian Coffee";
 
 export const hero = {
   intro:
-    "Specialty only, from the birthplace of coffee. Grade 1 is our standard, Grade 2 available on request. Green for import and roasting, or roasted at origin under the Ethiopian Coffee label.",
+    "Discover Ethiopia through its coffee-growing regions. We offer green coffee for roasters and coffee roasted here in Ethiopia for those who want to enjoy our expression of each origin.",
 };
 
 export const footer = {
@@ -20,4 +20,4 @@ export const footer = {
   copyright: "© 2026 Ethiopian Coffee. All rights reserved.",
 };
 
-export const headerCta: Cta = { label: "Export Inquiry", href: CONTACT_FORM_HREF };
+export const headerCta: Cta = { label: "Contact Us", href: CONTACT_FORM_HREF };

@@ -6,7 +6,6 @@ import PageHero from "@/components/sections/PageHero";
 import ProjectIntro from "@/components/sections/projects/ProjectIntro";
 import ProjectKeyFeatures from "@/components/sections/projects/ProjectKeyFeatures";
 import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
-import VideoShowcase from "@/components/sections/VideoShowcase";
 import { galleryImages } from "@/lib/content/gallery";
 import { getProjectWithDetail, projects } from "@/lib/content/projects";
 import { pageMetadata } from "@/lib/seo";
@@ -19,12 +18,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/origins/[slug]">): Promise<Metadata> {
   const project = getProjectWithDetail((await params).slug);
   if (!project) return {};
-  // "Sidama Bombe, Bombe, Bensa, Sidama. White florals, peach, … grown at 2,050 – 2,300 masl."
+  // "Sidama green coffee from Sidamo, southern Ethiopia. Floral highland Arabica with …"
   return pageMetadata({
     title: project.title,
-    description: `${project.title}, ${project.summary}. ${project.detail.tagline}`,
+    description: `${project.title} green coffee from ${project.origin}. ${project.detail.tagline}`,
     path: `/origins/${project.slug}`,
-    image: { src: project.image, alt: `${project.title} coffee, ${project.summary}` },
+    image: { src: project.image, alt: `${project.title} coffee, ${project.origin}` },
   });
 }
 
@@ -44,9 +43,16 @@ async function ProjectDetail({ params }: Pick<PageProps<"/origins/[slug]">, "par
 
   return (
     <>
-      <PageHero title={project.title} intro={project.detail.tagline} image={project.image} />
+      <PageHero
+        title={project.title}
+        intro={project.detail.tagline}
+        image={project.detail.heroImage}
+        video={project.detail.heroVideo}
+        imagePosition={project.detail.heroPosition}
+        // Portrait heroes (Guji) keep their people clear of the title, as on About.
+        splitImage={project.detail.heroImage.height > project.detail.heroImage.width}
+      />
       <ProjectIntro project={project} />
-      <VideoShowcase index={4} />
       <ProjectKeyFeatures project={project} />
       <ImageMarquee images={galleryImages} className="py-[72px] lg:pt-gutter lg:pb-28" />
       <TestimonialSpotlight index={7} />

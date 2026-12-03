@@ -26,6 +26,7 @@ const config: Config = {
         "background-accent": base.backgroundAccent,
         panel: base.panel,
         border: base.border,
+        gold: base.gold,
         ...system,
       },
       fontFamily: {

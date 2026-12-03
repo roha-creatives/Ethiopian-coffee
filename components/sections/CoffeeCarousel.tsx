@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import CoverImage from "@/components/ui/CoverImage";
+import BrewMethodIcon, { brewMethodLabels } from "@/components/ui/BrewMethodIcon";
 import SplitText from "@/components/ui/SplitText";
-import { roastedCollection } from "@/lib/content/services";
+import { roastedCollection, type Service } from "@/lib/content/services";
 
-type Coffee = (typeof roastedCollection.items)[number];
+type Coffee = Service;
 
 const iconButton =
   "flex size-[50px] shrink-0 items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-70";
@@ -295,9 +296,23 @@ function CoffeeDialog({ coffee, onClose }: { coffee: Coffee | null; onClose: () 
                 ))}
               </ul>
             )}
-            <Button href={roastedCollection.intro.cta.href} arrow className="mt-2 self-start">
-              {roastedCollection.intro.cta.label}
-            </Button>
+            {coffee.brewMethods && (
+              <ul className="flex flex-wrap gap-x-5 gap-y-3" aria-label="Brew methods">
+                {coffee.brewMethods.map((method) => (
+                  <li key={method} className="flex flex-col items-center gap-1.5 text-primary">
+                    <span className="flex size-12 items-center justify-center rounded-full bg-brand-50">
+                      <BrewMethodIcon method={method} />
+                    </span>
+                    <span className="text-small font-semibold">{brewMethodLabels[method]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {!coffee.comingSoon && (
+              <Button href={roastedCollection.intro.cta.href} arrow className="mt-2 self-start">
+                {roastedCollection.intro.cta.label}
+              </Button>
+            )}
           </div>
         </div>
       )}
@@ -321,7 +336,7 @@ export default function CoffeeCarousel() {
   useMouseDrag(trackRef);
 
   return (
-    <section className="my-[72px] flex flex-col gap-12 overflow-hidden lg:my-28 lg:gap-16">
+    <section id={intro.anchor} className="my-[72px] flex scroll-mt-8 flex-col gap-12 overflow-hidden lg:my-28 lg:gap-16">
       <div className="container-site flex flex-col gap-gutter md:flex-row md:items-center md:justify-between lg:gap-12">
         <div className="flex flex-col gap-2 md:w-[45%]">
           <p className="font-body text-subtitle text-accent" data-anim-slide>

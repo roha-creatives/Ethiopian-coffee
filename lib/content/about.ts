@@ -7,8 +7,8 @@ import type { Cta } from "./site";
 export const mission = {
   label: "Who We Are",
   heading: "A specialty-only exporter and roaster, built on Ethiopia’s coffee heritage.",
-  image: images.handSorting,
-  imageAlt: "Hand-sorting coffee at origin in Ethiopia",
+  image: images.ourStory,
+  imageAlt: "Ethiopian Coffee single-origin bags laid on drying coffee cherries",
   valuesLabel: "What We Stand For",
 };
 
@@ -39,7 +39,7 @@ export const coreValues: Feature[] = [
 export const founder = {
   label: "The Founder",
   name: "Hanan Tarq",
-  role: "Founder & Brand Ambassador",
+  role: "Founder and CEO",
   paragraphs: [
     "Ethiopian Coffee is the vision of Hanan Tarq, an award-winning Ethiopian actress, model, and entrepreneur, born and raised in Addis Ababa. She has grown into one of Ethiopia’s most recognizable faces, with an audience of more than a million followers.",
     "She is also a serial businesswoman: founder of Addis Way Real Estate, brand ambassador for Samsung and M.A.C Cosmetics, the face of CANAL+’s launch in Ethiopia, and a longtime advocate for girls’ education through Studio Samuel. Her ventures share one thread, taking Ethiopian excellence seriously, and presenting it to the world without compromise.",
@@ -48,28 +48,18 @@ export const founder = {
   social: { label: "@hanan__tarq", href: "https://www.instagram.com/hanan__tarq/" } satisfies Cta,
   image: images.hananServing,
   imageAlt: "Hanan Tarq, founder of Ethiopian Coffee, serving a cup of coffee",
-  imageTag: "Hanan Tarq · Founder",
+  imageTag: "Hanan Tarq · Founder and CEO",
 };
 
-// "The Mark" after The Founder (ethiopiancoffee.net/about).
-export const brandMark = {
-  label: "The Mark",
-  heading: "A Fingerprint, Not a Logo",
-  paragraphs: [
-    "Our mark is a fingerprint drawn into the curve of a walia ibex, the wild mountain goat found only in Ethiopia, and a nod to Kaldi’s herd, who led us to the first coffee cherries. Personal, singular, and impossible to copy, it stands for how we work: named farms, traceable lots, and a founder’s mark on every bag.",
-    "You will find it foil-stamped in gold on our navy and ice-blue packs, alongside Amharic script honoring the origin, የኢትዮጵያ ቡና, Ethiopian coffee.",
-  ],
-  mark: images.fingerprintMark,
-  markAlt: "Ethiopian Coffee fingerprint mark",
-  social: { label: "Follow @ethiopian_coffee_", href: "https://www.instagram.com/ethiopian_coffee_/" } satisfies Cta,
-  tote: images.tote,
-  toteAlt: "Ethiopian Coffee tote bag, Where Coffee Began",
-  /** "The Signature in Motion": the animated logo (ethiopiancoffee.net/videos/brand-logo.mp4). */
+// "How We Work" on the About page: the clip alone, playing in place with its soundtrack behind a
+// mute button (IMG_0692.MOV, stored sideways: rotated to landscape and the sound lowered ~3 dB
+// when encoded to 1080p).
+export const howWeWork = {
+  label: "How We Work",
   video: {
-    src: "/videos/brand-logo.mp4",
-    poster: "/images/brand/brand-logo-poster.jpg",
-    label: "Ethiopian Coffee animated logo",
-    caption: "The Signature in Motion",
+    src: "/videos/how-we-work.mp4",
+    poster: "/images/brand/how-we-work-poster.jpg",
+    label: "Preparing coffee in a traditional Ethiopian coffee ceremony",
   },
 };
 

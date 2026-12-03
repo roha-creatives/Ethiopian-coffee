@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { images } from "@/lib/images";
+import { roastedCollection } from "./services";
 
 // Per-page hero title, subtitle, banner photo and meta description.
 export type PageInfo = { title: string; intro: string; image: StaticImageData; description: string };
@@ -7,15 +8,17 @@ export type PageInfo = { title: string; intro: string; image: StaticImageData; d
 export const pages = {
   about: {
     title: "About Us",
-    intro: "The story behind the mark, a specialty-only exporter and roaster founded by Hanan Tarq, from the birthplace of coffee.",
+    intro:
+      "At Ethiopian Coffee by Hanan Tarq, our work begins at the cupping table. We taste for the qualities that give each coffee its sense of place. It might be the citrus sweetness of a Sidamo, the jasmine aroma of a Yirgacheffe or the ripe peach character of a Guji.",
     image: images.hananOffering,
-    description: "Meet Hanan Tarq and Ethiopian Coffee: a specialty-only exporter and roaster from Addis Ababa, signing every bag from the birthplace of coffee.",
+    description: "Ethiopian Coffee by Hanan Tarq: green coffee for roasters and coffee roasted in Ethiopia, chosen at the cupping table for its sense of place.",
   },
   coffees: {
-    title: "Our Coffees",
-    intro: "Green for import and roasting, roasted to order in Addis Ababa, or packed under your own label, specialty only.",
+    title: "Roasted Coffee",
+    // Same copy as the Our Coffees intro on the home page.
+    intro: roastedCollection.intro.copy,
     image: images.packPair,
-    description: "Roasted-to-order single origins, the Five in One drip sachet box, Kaldi gift tins and private label, all from Ethiopia’s Grade 1 highland lots.",
+    description: "Whole bean and ground coffee roasted in Ethiopia, the Five in One box of origins and single-serve drip sachets.",
   },
   origins: {
     title: "Our Origins",
@@ -43,9 +46,9 @@ export const pages = {
   },
   faqs: {
     title: "FAQs",
-    intro: "Grades, samples, documentation, shipping and private label, the questions importers ask us first.",
+    intro: "Origins, green or roasted coffee, processing methods and wholesale quotations, answered.",
     image: images.parchment,
-    description: "Grades, samples, export documentation, shipping and private label: the questions importers of Ethiopian specialty coffee ask us first.",
+    description: "Which origins we offer, green or roasted coffee, how Sidamo, Yirgacheffe and Guji differ, washed versus natural, and how to request a wholesale quotation.",
   },
   contact: {
     title: "Let’s Talk",

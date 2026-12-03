@@ -2,6 +2,9 @@ import type { StaticImageData } from "next/image";
 import { images } from "@/lib/images";
 import { CONTACT_FORM_HREF, type Cta } from "./site";
 
+/** Brew methods shown as icons on a product (see components/ui/BrewMethodIcon.tsx). */
+export type BrewMethod = "v60" | "moka-pot" | "espresso" | "jebena" | "chemex";
+
 export type Service = {
   slug: string;
   title: string;
@@ -10,62 +13,65 @@ export type Service = {
   /** Second title under the name ("Beans coffee") and pack/roast chips (Roasted Collection). */
   subtitle?: string;
   tags?: string[];
+  /** Brewer icons shown in place of the chips. */
+  brewMethods?: BrewMethod[];
+  /** Not on sale yet: the details say so and drop the sample button. */
+  comingSoon?: boolean;
 };
 
 /** "02 · Roasted Collection" (ethiopiancoffee.net/products), listed as Our Coffees on the
  *  home and services pages. No detail pages: every row links to the contact page. */
 export const roastedCollection = {
   intro: {
+    /** Section id: the home hero's "Roasted Coffee" button scrolls here. */
+    anchor: "our-coffees",
     label: "Our coffees",
     heading: "Roasted at Origin",
-    copy: "The same lots, roasted to order in Addis Ababa and sealed at peak freshness. Retail-ready under the Ethiopian Coffee label, or under yours.",
+    copy: "Grown and roasted in Ethiopia, our coffees give you a taste of the places they come from. We approach each roast with a particular cup in mind, guided by what we loved when we first tasted the coffee.",
     cta: { label: "Request a sample", href: CONTACT_FORM_HREF } satisfies Cta,
   },
   items: [
     {
-      slug: "single-origin-whole-bean",
-      title: "Single-Origin Whole Bean",
+      slug: "whole-bean",
+      title: "Whole Bean",
       subtitle: "Beans coffee",
-      tags: ["250g – 2kg", "Light", "Medium", "Dark"],
+      tags: ["250g", "500g", "1kg", "Medium", "Medium Dark"],
       excerpt:
         "Single-origin arabica roasted to order and sealed in one-way-valve bags at peak freshness. Choose your origin and roast curve.",
       image: images.singleOriginWholeBean,
     },
     {
-      slug: "single-origin-ground",
-      title: "Single-Origin Ground",
-      subtitle: "Ground coffee",
-      tags: ["250g – 2kg", "Light", "Medium", "Dark"],
+      slug: "ground-coffee",
+      title: "Grounded Coffee",
+      subtitle: "For every brewer",
+      brewMethods: ["v60", "moka-pot", "espresso", "jebena", "chemex"],
       excerpt:
         "The same lots, ground for your brew method the day they are roasted, with an easy home-brewing guide on every pack.",
-      image: images.singleOriginGround,
-    },
-    {
-      slug: "kaldi-gift-collection",
-      title: "Kaldi Gift Collection",
-      subtitle: "Twin roasted tins",
-      tags: ["2 × 250g", "Medium", "Dark"],
-      excerpt:
-        "Premium roasted arabica in twin gold-rimmed tins, boxed for gifting, inspired by the legend of Kaldi, where coffee began.",
-      image: images.roastedTins,
-    },
-    {
-      slug: "private-label",
-      title: "Private Label",
-      subtitle: "Your brand, our coffee",
-      tags: ["Custom", "To specification"],
-      excerpt:
-        "Green or roasted, packed under your own brand. We handle sourcing, roasting, packaging, and export documentation end to end.",
-      image: images.privateLabel,
+      image: images.groundedCoffee,
     },
     {
       slug: "five-in-one",
       title: "Five in One",
       subtitle: "5 drip coffee sachets",
-      tags: ["5 × 18g", "Drip sachets", "Gift box"],
-      excerpt:
-        "Five Ethiopian origins in one box: Sidama, Kafa, Yirgacheffe, Guji, and our secret House Blend. One drip sachet of each, so you can taste your way across the birthplace of coffee, one cup at a time.",
+      tags: ["5 × 18g"],
+      excerpt: "Experience five Ethiopian coffee origins in one box.",
       image: images.fiveInOne,
+    },
+    {
+      slug: "drip-sachets",
+      title: "Drip Sachets",
+      subtitle: "Single-serve pour-over",
+      excerpt:
+        "Enjoy a premium Ethiopian pour-over coffee in just minutes, with zero brewing gear or cleanup required. Designed for coffee lovers on the go, each single-serve sachet delivers a rich, freshly brewed cup with just hot water.",
+      image: images.dripSachets,
+    },
+    {
+      slug: "cafe",
+      title: "Café",
+      subtitle: "Coming soon",
+      excerpt: "Coming soon.",
+      image: images.privateLabel,
+      comingSoon: true,
     },
   ] satisfies Service[],
 };
