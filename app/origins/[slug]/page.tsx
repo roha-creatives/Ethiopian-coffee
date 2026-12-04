@@ -5,7 +5,6 @@ import ImageMarquee from "@/components/sections/ImageMarquee";
 import PageHero from "@/components/sections/PageHero";
 import ProjectIntro from "@/components/sections/projects/ProjectIntro";
 import ProjectKeyFeatures from "@/components/sections/projects/ProjectKeyFeatures";
-import TestimonialSpotlight from "@/components/sections/TestimonialSpotlight";
 import { galleryImages } from "@/lib/content/gallery";
 import { getProjectWithDetail, projects } from "@/lib/content/projects";
 import { pageMetadata } from "@/lib/seo";
@@ -49,13 +48,12 @@ async function ProjectDetail({ params }: Pick<PageProps<"/origins/[slug]">, "par
         image={project.detail.heroImage}
         video={project.detail.heroVideo}
         imagePosition={project.detail.heroPosition}
-        // Portrait heroes (Guji) keep their people clear of the title, as on About.
+        // Portrait heroes keep their people clear of the title, as on About.
         splitImage={project.detail.heroImage.height > project.detail.heroImage.width}
       />
       <ProjectIntro project={project} />
       <ProjectKeyFeatures project={project} />
       <ImageMarquee images={galleryImages} className="py-[72px] lg:pt-gutter lg:pb-28" />
-      <TestimonialSpotlight index={7} />
     </>
   );
 }

@@ -46,7 +46,7 @@ export default function FeatureList({ items, tone, href, copyWidth = "narrow" }:
             <h3 className={`mb-2.5 text-h5 ${t.title}`}>{item.title}</h3>
             <p className={`text-big-text ${t.description}`}>{item.description}</p>
           </div>
-          {href && <ArrowCircleLink href={href} label={`Learn more: ${item.title}`} variant="feature" className="-mb-2" />}
+          {href && <ArrowCircleLink href={href} label={`Contact us about: ${item.title}`} variant="feature" className="-mb-2" />}
         </li>
       ))}
     </ul>

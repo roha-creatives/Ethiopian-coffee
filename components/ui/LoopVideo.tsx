@@ -20,6 +20,8 @@ type LoopVideoProps = {
    *  mute / unmute button bottom-right. Playback also pauses while the clip is off screen, so
    *  the sound never carries on out of view. */
   soundToggle?: boolean;
+  /** Where the mute button sits in the frame (bottom-right unless the banner's copy is there). */
+  soundTogglePosition?: string;
   reveal?: RevealSpec;
 };
 
@@ -33,6 +35,7 @@ export default function LoopVideo({
   layout = "frame",
   preload = "metadata",
   soundToggle = false,
+  soundTogglePosition = "right-4 bottom-4 md:right-6 md:bottom-6",
   reveal,
 }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -81,35 +84,42 @@ export default function LoopVideo({
     syncRef.current();
   }, []);
 
-  return (
-    <div
-      ref={frameRef}
-      className={`${layout === "background" ? "absolute inset-0 -z-20" : "relative"} overflow-hidden ${className}`}
-      {...revealAttrs(reveal)}
+  const soundButton = soundToggle && (
+    <button
+      type="button"
+      onClick={toggleSound}
+      aria-label={soundOn ? "Mute video" : "Unmute video"}
+      aria-pressed={soundOn}
+      className={`absolute flex size-[50px] items-center justify-center rounded-full bg-ink-90/40 text-background backdrop-blur-[22px] transition-colors outline-none hover:bg-brand-50 hover:text-primary focus-visible:ring-2 focus-visible:ring-brand-50 ${soundTogglePosition}`}
     >
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        muted
-        loop
-        playsInline
-        preload={preload}
-        aria-label={label}
-        aria-hidden={label ? undefined : true}
-        className="absolute inset-0 size-full object-cover"
-      />
-      {soundToggle && (
-        <button
-          type="button"
-          onClick={toggleSound}
-          aria-label={soundOn ? "Mute video" : "Unmute video"}
-          aria-pressed={soundOn}
-          className="absolute right-4 bottom-4 flex size-[50px] items-center justify-center rounded-full bg-ink-90/40 text-background backdrop-blur-[22px] transition-colors outline-none hover:bg-brand-50 hover:text-primary focus-visible:ring-2 focus-visible:ring-brand-50 md:right-6 md:bottom-6"
-        >
-          {soundOn ? <Volume2 className="size-5" aria-hidden="true" /> : <VolumeX className="size-5" aria-hidden="true" />}
-        </button>
-      )}
-    </div>
+      {soundOn ? <Volume2 className="size-5" aria-hidden="true" /> : <VolumeX className="size-5" aria-hidden="true" />}
+    </button>
+  );
+
+  return (
+    <>
+      <div
+        ref={frameRef}
+        className={`${layout === "background" ? "absolute inset-0 -z-20" : "relative"} overflow-hidden ${className}`}
+        {...revealAttrs(reveal)}
+      >
+        <video
+          ref={ref}
+          src={src}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload={preload}
+          aria-label={label}
+          aria-hidden={label ? undefined : true}
+          className="absolute inset-0 size-full object-cover"
+        />
+        {layout === "frame" && soundButton}
+      </div>
+      {/* Background footage sits behind the banner's overlay and copy (-z-20), so its button
+          is a sibling placed against the same positioned ancestor, where it can be pressed. */}
+      {layout === "background" && soundButton}
+    </>
   );
 }

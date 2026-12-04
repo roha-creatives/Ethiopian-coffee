@@ -8,7 +8,8 @@ export const IS_DEV = process.env.NODE_ENV === "development";
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
-/** No "Contact" item: the header's Contact Us button already leads there. */
+/** No "Contact" item: the Contact Us button (header on desktop, inside the off-canvas menu
+ *  below it) already leads there. */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },

@@ -2,9 +2,10 @@ import CoverImage from "@/components/ui/CoverImage";
 import FeatureList from "@/components/ui/FeatureList";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { coreValues, mission } from "@/lib/content/about";
+import { CONTACT_FORM_HREF } from "@/lib/content/site";
 import { reveal } from "@/lib/reveal";
 
-// about-us.json section 3 on Greyscale 10%: mission heading and 200px photo on the left; core values list on the right; 96px apart (48px stacked).
+// about-us.json section 3 on Greyscale 10%: mission heading and 200px photo on the left; core values list on the right, each arrow leading to the contact form; 96px apart (48px stacked).
 export default function MissionValues({ index = 3 }: { index?: number }) {
   return (
     <section className="section-y bg-ink-10">
@@ -22,7 +23,7 @@ export default function MissionValues({ index = 3 }: { index?: number }) {
 
         <div className="flex flex-col gap-8 lg:flex-1">
           <SectionLabel index={index + 0.5} label={mission.valuesLabel} reveal />
-          <FeatureList items={coreValues} tone="light" href="/coffees" />
+          <FeatureList items={coreValues} tone="light" href={CONTACT_FORM_HREF} />
         </div>
       </div>
     </section>

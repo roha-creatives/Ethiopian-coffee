@@ -42,7 +42,7 @@ export default function PageHero({
 }: PageHeroProps) {
   const v = variants[variant];
   return (
-    <section className={`relative isolate flex pt-[180px] pb-12 lg:pt-[124px] ${v.height}`}>
+    <section className={`relative isolate flex pt-[124px] pb-12 ${v.height}`}>
       {video ? (
         <LoopVideo src={video.src} poster={video.poster} layout="background" preload="auto" />
       ) : splitImage ? (
