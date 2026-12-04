@@ -11,7 +11,7 @@ export type ProjectDetail = {
   heroImage: StaticImageData;
   /** Looping footage in place of the hero photo (Sidama). */
   heroVideo?: { src: string; poster: string };
-  /** Hero crop; portrait heroes (Guji) also keep the photo sharp beside the title. */
+  /** Hero crop; portrait heroes also keep the photo sharp beside the title. */
   heroPosition: "center" | "top" | "upper";
   intro: string;
   /** The card photo again, beside the intro (shown uncropped). */

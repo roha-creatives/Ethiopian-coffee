@@ -197,8 +197,8 @@ function MobileNav({ pathname }: { pathname: string | null }) {
           </ul>
         </nav>
 
-        {/* The menu has no Contact item; phones hide the header's Contact Us button over the
-            home hero, so it sits here too. */}
+        {/* The menu has no Contact item, and below desktop the header shows no Contact Us
+            button over the heroes: it sits here instead. */}
         <span onClick={close} className="mt-8 self-start">
           <Button href={headerCta.href} arrow>
             {headerCta.label}

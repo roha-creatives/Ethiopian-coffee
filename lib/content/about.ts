@@ -51,15 +51,14 @@ export const founder = {
   imageTag: "Hanan Tarq · Founder and CEO",
 };
 
-// "How We Work" on the About page: the clip alone, playing in place with its soundtrack behind a
-// mute button (IMG_0692.MOV, stored sideways: rotated to landscape and the sound lowered ~3 dB
-// when encoded to 1080p).
+// "How We Work" on the About page: the farm footage alone, playing in place (silent; swapped
+// with the home hero, which now carries the coffee ceremony clip).
 export const howWeWork = {
   label: "How We Work",
   video: {
-    src: "/videos/how-we-work.mp4",
-    poster: "/images/brand/how-we-work-poster.jpg",
-    label: "Preparing coffee in a traditional Ethiopian coffee ceremony",
+    src: "/videos/farm-hero.mp4",
+    poster: "/images/brand/farm-hero-poster.jpg",
+    label: "Coffee drying beds and cherry sorting on the farm",
   },
 };
 

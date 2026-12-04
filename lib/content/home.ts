@@ -6,8 +6,14 @@ import type { Cta } from "./site";
 // Home hero (ethiopiancoffee.net). Badge and intro copy are shared: see site.ts.
 export const homeHero = {
   title: "Ethiopian Coffee by Hanan Tarq",
-  /** Drying beds and cherry sorting on the farm, looping behind the title. */
-  video: { src: "/videos/farm-hero.mp4", poster: "/images/brand/farm-hero-poster.jpg" },
+  /** The coffee ceremony clip with its soundtrack, behind the title (IMG_0692.MOV, stored
+   *  sideways: rotated to landscape and the sound lowered ~3 dB when encoded to 1080p). The
+   *  files keep their first names: this one was About's How We Work, which now has the farm clip. */
+  video: {
+    src: "/videos/how-we-work.mp4",
+    poster: "/images/brand/how-we-work-poster.jpg",
+    label: "Preparing coffee in a traditional Ethiopian coffee ceremony",
+  },
   /** Scrolls down to Our Coffees (the carousel's section id). */
   primaryCta: { label: "Roasted Coffee", href: `#${roastedCollection.intro.anchor}` } satisfies Cta,
   /** Scrolls down to (3) Our Green Coffees. */

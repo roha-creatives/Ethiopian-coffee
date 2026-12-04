@@ -48,7 +48,7 @@ export const images = {
   /** Coffee Drip box of single-serve sachets on navy. */
   dripSachets,
   /** Our Green Coffees cards and origin page intro photos (Sidama: Hanan with a basket of
-   *  cherries; Yirgacheffe: cherries in open hands; Guji: hand-sorting on raised beds, also
+   *  cherries; Yirgacheffe: cherries in open hands; Guji: aerial view of a drying station in the forest, also
    *  the Guji page hero). */
   originSidama,
   originYirgacheffe,

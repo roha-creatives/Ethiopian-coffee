@@ -5,15 +5,23 @@ import { homeHero } from "@/lib/content/home";
 import { hero } from "@/lib/content/site";
 import { reveal } from "@/lib/reveal";
 
-// home.json section 1: full-height hero over looping farm footage (the poster stays for
-// reduced motion), with a Background Accent 40% tint and readability gradients. Title, intro
-// and buttons sit bottom-left (660px on desktop). "Roasted Coffee" scrolls to Our Coffees
-// below, "Green Coffee" to Our Green Coffees. On phones the header hides its Contact Us
-// button, so the top padding only clears the logo row.
+// home.json section 1: full-height hero over the coffee ceremony clip
+// (the poster stays for reduced motion), with a Background Accent 40% tint and readability
+// gradients. The clip starts muted; its sound button sits bottom-right, and on phones under the
+// menu button, clear of the copy. Title, intro and buttons sit bottom-left (660px on desktop).
+// "Roasted Coffee" scrolls to Our Coffees below, "Green Coffee" to Our Green Coffees.
 export default function HomeHero() {
   return (
-    <section data-home-hero className="relative isolate flex min-h-svh overflow-hidden pt-[180px] pb-12 max-md:pt-[124px] lg:pt-[124px]">
-      <LoopVideo src={homeHero.video.src} poster={homeHero.video.poster} layout="background" preload="auto" />
+    <section className="relative isolate flex min-h-svh overflow-hidden pt-[124px] pb-12">
+      <LoopVideo
+        src={homeHero.video.src}
+        poster={homeHero.video.poster}
+        label={homeHero.video.label}
+        layout="background"
+        preload="auto"
+        soundToggle
+        soundTogglePosition="right-4 max-md:top-[100px] md:right-6 md:bottom-6"
+      />
       <HeroOverlay />
 
       <div className="container-site flex flex-col justify-end">
